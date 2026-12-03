@@ -1,0 +1,9 @@
+{
+  "name": "nf-ielts",
+  "version": "2.1.0",
+  "private": true,
+  "description": "NF IELTS — Telegram bot orqali Premium to'lov tasdiqlash",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
