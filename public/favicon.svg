@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="nfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="#0f172a"/>
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="none" stroke="url(#nfGrad)" stroke-width="4"/>
+  <!-- Stylized Book / Wings -->
+  <path d="M24 38 C38 30, 52 34, 60 44 C68 34, 82 30, 96 38 L96 82 C82 74, 68 78, 60 88 C52 78, 38 74, 24 82 Z" fill="url(#nfGrad)" opacity="0.22"/>
+  <!-- NF Monogram -->
+  <path d="M29 80 L29 40 L39 40 L54 64 L54 40 L63 40 L63 80 L53 80 L38 56 L38 80 Z" fill="#ffffff"/>
+  <path d="M70 40 L93 40 L93 49 L79 49 L79 57 L90 57 L90 65 L79 65 L79 80 L70 80 Z" fill="url(#nfGrad)"/>
+  <!-- Band 9 Crown Star -->
+  <circle cx="92" cy="28" r="9" fill="url(#goldGrad)" filter="url(#glow)"/>
+  <text x="92" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11" fill="#0f172a">9</text>
+</svg>

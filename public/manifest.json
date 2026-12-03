@@ -1,0 +1,16 @@
+{
+  "name": "NF IELTS — AI-Powered IELTS Preparation Platform",
+  "short_name": "NF IELTS",
+  "description": "Velum va JumpInto materiallari asosida Listening, Reading, Writing va Speaking bo'limlarini AI yordamida IELTS bandda baholovchi zamonaviy platforma.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d1a",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
