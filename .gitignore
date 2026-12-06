@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+server.log
+data/*.db
+data/settings.json
+media/audio/
+media/recordings/
+media/receipts/
