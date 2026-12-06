@@ -1,0 +1,665 @@
+{
+  "module": "speaking",
+  "tests": [
+    {
+      "id": "sp-1",
+      "number": 1,
+      "title": "Speaking Mock #1 — Free Time & Classrooms",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Free Time & Reading",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you do in your free time?",
+          "Do you enjoy reading?",
+          "Do you read or write stories or poems?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Friends & Outdoor Activities",
+        "image": "/media/speaking/speaking_test_1_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you see in these pictures?",
+          "How do people in your country usually make friends?",
+          "What do you think of making friends on the internet?"
+        ]
+      },
+      "part2": {
+        "topic": "Teachers & Learning",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "Do you think teachers are paid enough?",
+          "Do you think your country should spend more money on schools?",
+          "Do you think it is easier to learn as a child or as an adult?"
+        ]
+      },
+      "part3": {
+        "topic": "Technology in Education",
+        "question": "Should laptops be allowed in classrooms?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "Laptops can be a useful tool in the classroom and can enhance learning.",
+          "Laptops can be used to facilitate collaboration and group work in the classroom.",
+          "Laptops can be used to access online resources in the classroom."
+        ],
+        "againstPoints": [
+          "Laptops can be a distraction in classrooms and impede learning.",
+          "Laptops can be a source of disruption in classrooms and lead to an increase in cheating.",
+          "Laptops can be a source of security risks in classrooms."
+        ]
+      }
+    },
+    {
+      "id": "sp-2",
+      "number": 2,
+      "title": "Speaking Mock #2 — Studies & Justice",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Education & Subjects",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do/did you study?",
+          "Why do/did you want to study that?",
+          "What subject do you enjoy studying most?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Walking & Public Spaces",
+        "image": "/media/speaking/speaking_test_2_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you see in these pictures?",
+          "Do you like to walk on your own or with others?",
+          "Would you say that your city is a good place for walking?"
+        ]
+      },
+      "part2": {
+        "topic": "Meeting People & Friendship",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "How do people in your country meet new people?",
+          "Do you think it's safe to meet new people online?",
+          "Do you think it's important for friends to spend time together?"
+        ]
+      },
+      "part3": {
+        "topic": "Youth & Law",
+        "question": "Is it appropriate for adolescents to be sentenced to life without parole?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "It can serve as a deterrent to violent crime.",
+          "Life without parole sentences can provide a sense of justice for victims.",
+          "It can provide an opportunity for rehabilitation."
+        ],
+        "againstPoints": [
+          "Such a sentence disproportionately affects minority youth.",
+          "Such a sentence is a disproportionate punishment for a minor who may not have fully developed their sense of morality.",
+          "It does not take into account a juvenile's capacity for rehabilitation."
+        ]
+      }
+    },
+    {
+      "id": "sp-3",
+      "number": 3,
+      "title": "Speaking Mock #3 — Work & School Uniforms",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Job & Daily Work",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you do?",
+          "What is the most important part of your job?",
+          "Do you work with other people or alone?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Solitude vs Teamwork",
+        "image": "/media/speaking/speaking_test_3_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you see in these pictures?",
+          "Would you prefer to stay alone or with other people?",
+          "Do you remember a time when you needed to cooperate with others?"
+        ]
+      },
+      "part2": {
+        "topic": "School Curriculum",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "Should schools teach both arts and science?",
+          "What kinds of courses are useful for university students?",
+          "Why do some students dislike studying at school?"
+        ]
+      },
+      "part3": {
+        "topic": "School Policies",
+        "question": "Do school uniforms make school a more effective place to learn?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "School uniforms can create a sense of unity and reduce distractions in the classroom.",
+          "School uniforms can foster a sense of respect and discipline.",
+          "School uniforms can help to reduce gang-related violence and other disciplinary issues in schools."
+        ],
+        "againstPoints": [
+          "School uniforms are not the most effective way to improve the learning environment in schools.",
+          "School uniforms can be expensive and can create an unequal learning environment.",
+          "School uniforms can be restrictive and limit students' ability to express themselves."
+        ]
+      }
+    },
+    {
+      "id": "sp-4",
+      "number": 4,
+      "title": "Speaking Mock #4 — Home & Alternative Energy",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Home & Living",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "Do you live in a house or an apartment?",
+          "What is your favourite room in your house?",
+          "Which room do you spend the most time in?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Goodbyes & Shopping Help",
+        "image": "/media/speaking/speaking_test_4_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you see in these pictures?",
+          "How do you usually say goodbye to friends or family members?",
+          "Have you ever helped anyone to choose anything new to buy?"
+        ]
+      },
+      "part2": {
+        "topic": "Health & Lifestyle",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "Do women pay more attention to their health than men?",
+          "Could governments do more to promote healthier lifestyle options?",
+          "Do you think most people worry more about their health as they get older?"
+        ]
+      },
+      "part3": {
+        "topic": "Environment & Energy",
+        "question": "Are alternative energy sources effective and justified?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "Alternative energy sources are effective and justified due to their low environmental impact.",
+          "Alternative energy sources are effective and justified due to their long-term benefits.",
+          "Alternative energy sources are effective and justified due to their potential for job creation."
+        ],
+        "againstPoints": [
+          "Alternative energy sources are not effective and justified because they are not reliable sources of energy.",
+          "Alternative energy sources are not effective and justified due to their high cost.",
+          "Alternative energy sources are not effective and justified due to their environmental impact."
+        ]
+      }
+    },
+    {
+      "id": "sp-5",
+      "number": 5,
+      "title": "Speaking Mock #5 — Travel & Remote Work (Extra)",
+      "source": "NF CEFR",
+      "difficulty": 4,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Travel & Transport",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "How do you usually travel to work or school?",
+          "Do you enjoy visiting new places?",
+          "Which city would you like to visit next?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Office vs Remote Working",
+        "image": "/media/speaking/speaking_test_10_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you see in these two pictures?",
+          "What are the advantages of working or studying from home?",
+          "Do you prefer interacting face-to-face or online?"
+        ]
+      },
+      "part2": {
+        "topic": "Tourism & Culture",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "Why is tourism important for a country's economy?",
+          "What problems can mass tourism cause in historic cities?",
+          "How has the way people travel changed over the last twenty years?"
+        ]
+      },
+      "part3": {
+        "topic": "Future of Work",
+        "question": "Should companies replace traditional offices with full-time remote work?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "Remote work eliminates daily commuting stress and saves valuable time.",
+          "Companies can reduce office overhead costs and hire talent globally.",
+          "Employees often report better work-life balance and flexible schedules."
+        ],
+        "againstPoints": [
+          "Lack of face-to-face communication can weaken teamwork and company culture.",
+          "Employees may experience isolation and difficulty separating work from home.",
+          "Supervising junior staff and mentoring becomes harder remotely."
+        ]
+      }
+    },
+    {
+      "id": "sp-6",
+      "number": 6,
+      "title": "Speaking Mock #6 — Sports & Stereotypes",
+      "source": "Halikulov Multilevel",
+      "difficulty": 5,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Sports & Exercise",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "How often do you play sports or do exercise?",
+          "What sports are popular in your country?",
+          "Did you play sports at school?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Beach & Dining Out",
+        "image": "/media/speaking/speaking_test_6_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you see in these pictures?",
+          "Do you prefer to spend your spare time indoors or outdoors?",
+          "Describe a tourist attraction in your city."
+        ]
+      },
+      "part2": {
+        "topic": "Leisure & Public Holidays",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "Do you think modern life gives people enough time for leisure?",
+          "What's the most important factor for a tourist attraction?",
+          "Do you think we should have more public holidays?"
+        ]
+      },
+      "part3": {
+        "topic": "Society & Success",
+        "question": "Do nice girls finish last?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "Niceness can be a hindrance to success.",
+          "The 'nice girl' stereotype can be a hindrance to success.",
+          "Social biases can lead to 'nice girls' not finishing first."
+        ],
+        "againstPoints": [
+          "Niceness is not synonymous with success.",
+          "Nice girls can be successful.",
+          "Nice girls can be successful in their own way."
+        ]
+      }
+    },
+    {
+      "id": "sp-7",
+      "number": 7,
+      "title": "Speaking Mock #7 — Food & Ethics",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Food & Cooking",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What is your favourite food?",
+          "Do you normally eat healthy food?",
+          "Do you enjoy cooking?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Cruise vs Family Picnic",
+        "image": "/media/speaking/speaking_test_7_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you see in these pictures?",
+          "How often do you go out with your friends?",
+          "Do you think your hometown is a good place for a holiday?"
+        ]
+      },
+      "part2": {
+        "topic": "Money & Spending",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "Why do young people tend to waste money?",
+          "What kinds of things do people like to buy in your country?",
+          "How do people become rich?"
+        ]
+      },
+      "part3": {
+        "topic": "Values & Wealth",
+        "question": "Is it better to be honest and poor or dishonest and rich?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "Being honest can lead to a greater sense of self-worth and pride, which can have a positive impact on mental health.",
+          "Honesty is an important part of personal and professional success.",
+          "Honesty is an important part of being a responsible and ethical citizen."
+        ],
+        "againstPoints": [
+          "If an individual is dishonest and rich, they are more likely to use their wealth to gain unfair advantage over others.",
+          "Dishonesty can lead to a lack of trust from those around them, making it difficult to build strong relationships.",
+          "It is unethical to be dishonest in order to achieve wealth."
+        ]
+      }
+    },
+    {
+      "id": "sp-8",
+      "number": 8,
+      "title": "Speaking Mock #8 — Family & Social Media",
+      "source": "Halikulov Multilevel",
+      "difficulty": 5,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Family",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "Do you have any brothers or sisters?",
+          "Tell me about somebody in your family.",
+          "Do you live with your family?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Sightseeing vs Science Class",
+        "image": "/media/speaking/speaking_test_8_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you see in these pictures?",
+          "When you visit other places, do you take photos or buy postcards? Why/Why not?",
+          "Should science subjects be compulsory or voluntary at school?"
+        ]
+      },
+      "part2": {
+        "topic": "Fame & Cinema",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "Should actors be paid more?",
+          "What influences do actors or actresses have on young people?",
+          "Are there many people in your country who want to work as an actor?"
+        ]
+      },
+      "part3": {
+        "topic": "Social Networking",
+        "question": "What impact does social networking and social networking sites have on society?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "Social networking sites have a positive impact on society because they can help people stay connected and build relationships.",
+          "They can help spread awareness about important social issues.",
+          "Social networking sites can also help people access resources and gain knowledge."
+        ],
+        "againstPoints": [
+          "Social networking sites have a negative impact because they can encourage the spread of false information.",
+          "They can increase feelings of loneliness and depression.",
+          "Social networking sites can also lead to cyberbullying and online harassment."
+        ]
+      }
+    },
+    {
+      "id": "sp-9",
+      "number": 9,
+      "title": "Speaking Mock #9 — School & Cell Phones",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Childhood School",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "Tell me about your school when you were a child.",
+          "What was your favourite subject?",
+          "Who was your favourite teacher?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Orchestra vs Folk Dance",
+        "image": "/media/speaking/speaking_test_9_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you see in these pictures?",
+          "What are the advantages of working in a team?",
+          "Can you give an example of a challenging situation you faced in a team?"
+        ]
+      },
+      "part2": {
+        "topic": "TV Drama & Entertainment",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "Is drama series popular in your country? Why?",
+          "What is the difference between young people and old people's favourite TV drama? Why?",
+          "Do you think people will change their preference for TV drama when getting older?"
+        ]
+      },
+      "part3": {
+        "topic": "Mobile Phones in School",
+        "question": "Should cell phones be banned in schools?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "Cell phones can be a useful tool for learning in the classroom.",
+          "Cell phones can be used to promote collaboration in the classroom.",
+          "Cell phones can be used to promote student engagement in the classroom."
+        ],
+        "againstPoints": [
+          "Cell phones can be a major distraction during class, leading to decreased learning outcomes.",
+          "Cell phones can lead to a disruption in the classroom environment.",
+          "Cell phones can have a negative effect on mental health."
+        ]
+      }
+    },
+    {
+      "id": "sp-10",
+      "number": 10,
+      "title": "Speaking Mock #10 — Morning Routine & TV",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Morning Routine",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you normally do in the morning?",
+          "Do you prefer the morning or the evening?",
+          "What is your breakfast routine?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Family Evening vs Working on Laptop",
+        "image": "/media/speaking/speaking_test_10_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you see in these pictures?",
+          "Tell me something about your family.",
+          "Do you think more people will work from home in the future?"
+        ]
+      },
+      "part2": {
+        "topic": "Advertising",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "How do advertisements attract attention?",
+          "Do young and old people show the same attitude towards advertisements?",
+          "Are advertisements a good or bad influence on children?"
+        ]
+      },
+      "part3": {
+        "topic": "Children & Television",
+        "question": "Is television an effective tool in building the minds of children?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "Television can be an effective tool in building the minds of children.",
+          "Television programs can help children understand complex topics, such as science and history.",
+          "Television programs can help children practice critical thinking skills and build self-confidence."
+        ],
+        "againstPoints": [
+          "Television can be a harmful tool in building the minds of children.",
+          "Television programs often promote materialism, consumerism, and a lack of understanding of the real world.",
+          "Television can detract from more active and engaging learning strategies such as hands-on activities and educational games."
+        ]
+      }
+    },
+    {
+      "id": "sp-11",
+      "number": 11,
+      "title": "Speaking Mock #11 — Artificial Intelligence & Jobs (Extra)",
+      "source": "NF CEFR",
+      "difficulty": 5,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Technology & Daily Apps",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What mobile apps do you use most frequently?",
+          "How much time do you spend on your phone each day?",
+          "Could you live without the internet for a week?"
+        ]
+      },
+      "part1_2": {
+        "topic": "Outdoor Picnic vs Urban Cycling",
+        "image": "/media/speaking/speaking_test_1_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "Compare the lifestyle activities shown in these two photos.",
+          "How do people balance screen time and outdoor time today?",
+          "Which activity in the pictures appeals to you more and why?"
+        ]
+      },
+      "part2": {
+        "topic": "Automation & Careers",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "How has artificial intelligence changed the way students study?",
+          "Which skills will remain impossible for computers to replace?",
+          "Do you think schools should teach coding and AI literacy to every student?"
+        ]
+      },
+      "part3": {
+        "topic": "AI in the Workplace",
+        "question": "Will artificial intelligence create more opportunities than problems for workers?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "AI automates repetitive tasks, allowing employees to focus on creative and strategic work.",
+          "New high-paying industries and specialized tech roles are emerging rapidly.",
+          "AI tools boost productivity and improve medical, educational, and financial services."
+        ],
+        "againstPoints": [
+          "Rapid automation may displace millions of routine clerical and manufacturing jobs.",
+          "Income inequality could widen between tech-skilled workers and displaced laborers.",
+          "Over-reliance on AI may erode critical thinking and human accountability."
+        ]
+      }
+    },
+    {
+      "id": "sp-12",
+      "number": 12,
+      "title": "Speaking Mock #12 — Urban Life & Environment (Extra)",
+      "source": "NF CEFR",
+      "difficulty": 4,
+      "durationMin": 15,
+      "part1_1": {
+        "topic": "Hometown & Neighbourhood",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "What do you like most about your hometown?",
+          "Has your neighbourhood changed much in recent years?",
+          "Would you prefer to live in a big city or a quiet village?"
+        ]
+      },
+      "part1_2": {
+        "topic": "City Streets vs Museum Visit",
+        "image": "/media/speaking/speaking_test_2_pair.png",
+        "prepSec": 5,
+        "speakSec": 30,
+        "questions": [
+          "Describe and compare what is happening in both pictures.",
+          "Why is it important for cities to preserve cultural spaces like museums?",
+          "How can cities be made safer and greener for pedestrians?"
+        ]
+      },
+      "part2": {
+        "topic": "Environmental Responsibility",
+        "prepSec": 60,
+        "speakSec": 120,
+        "questions": [
+          "What are the biggest environmental challenges facing cities today?",
+          "Who holds greater responsibility for protecting nature: individuals or governments?",
+          "How can young people be encouraged to recycle and reduce waste?"
+        ]
+      },
+      "part3": {
+        "topic": "Public Transport Policy",
+        "question": "Should private cars be banned from city centers?",
+        "prepSec": 60,
+        "speakSec": 120,
+        "forPoints": [
+          "Banning cars dramatically reduces air pollution and carbon emissions.",
+          "Pedestrian-only centers are safer, quieter, and more attractive for businesses.",
+          "It encourages investment in fast, affordable public transit and cycling lanes."
+        ],
+        "againstPoints": [
+          "Elderly people, families, and delivery drivers rely heavily on private vehicles.",
+          "Suburban commuters may face severe delays if public transit is inadequate.",
+          "Small shops in city centers could lose customers who drive from outside."
+        ]
+      }
+    }
+  ]
+}

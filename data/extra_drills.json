@@ -1,0 +1,98 @@
+{
+  "listeningExtra": [
+    {
+      "id": "li-6",
+      "number": 6,
+      "title": "Listening Drill #6 — Urban Sustainability & Remote Study (AI Audio)",
+      "source": "NF CEFR",
+      "difficulty": 4,
+      "durationMin": 12,
+      "isTtsAudio": true,
+      "script": [
+        { "part": 1, "speaker": "Speaker A", "text": "Question 1: Would you mind if I opened the window for some fresh air?" },
+        { "part": 1, "speaker": "Speaker A", "text": "Question 2: How long have you been preparing for the Multilevel exam?" },
+        { "part": 1, "speaker": "Speaker A", "text": "Question 3: I'm afraid the library closes in ten minutes." },
+        { "part": 2, "speaker": "Presenter", "text": "Welcome to today's community briefing on Tashkent Green Parks. Over the next two years, the city plans to plant fifty thousand shade trees along pedestrian boulevards. Volunteers can register online before Friday to receive free gardening gloves and reusable water bottles. The first planting event begins at 9 a.m. near the Botanical Garden." },
+        { "part": 6, "speaker": "Lecturer", "text": "In today's seminar on remote learning, researchers found that students who maintain a dedicated desk perform twenty percent better in concentration tests. Furthermore, turning off phone notifications during forty-five-minute study blocks dramatically reduces mental fatigue. Finally, reviewing handwritten notes before sleep strengthens long-term memory retention." }
+      ],
+      "parts": {
+        "part1": {
+          "title": "Part 1 · Short Replies (Questions 1–3)",
+          "instructions": "Listen to each sentence (played with built-in AI voice) and choose the best reply (A, B, or C).",
+          "questions": [
+            { "num": 1, "options": { "A": "No, not at all, go ahead.", "B": "Yes, I closed it yesterday.", "C": "It's very expensive." }, "answer": ["A"] },
+            { "num": 2, "options": { "A": "At the train station.", "B": "For about four months.", "C": "Yes, I like studying." }, "answer": ["B"] },
+            { "num": 3, "options": { "A": "That's a shame, I'll wrap up now.", "B": "Congratulations!", "C": "I borrowed three apples." }, "answer": ["A"] }
+          ]
+        },
+        "part2": {
+          "title": "Part 2 · Gap Fill (Questions 4–7)",
+          "instructions": "Write ONE WORD and / or A NUMBER for each gap.",
+          "heading": "TASHKENT GREEN PARKS",
+          "segments": [
+            { "text": "The city plans to plant ", "gap": 4, "after": " thousand shade trees." },
+            { "text": "Volunteers should register before ", "gap": 5, "after": "." },
+            { "text": "Volunteers receive free gardening ", "gap": 6, "after": " and water bottles." },
+            { "text": "The first planting event starts near the ", "gap": 7, "after": " Garden." }
+          ],
+          "answers": { "4": ["fifty", "50"], "5": ["friday"], "6": ["gloves"], "7": ["botanical"] }
+        },
+        "part6": {
+          "title": "Part 6 · Lecture Notes (Questions 8–10)",
+          "instructions": "Write ONE WORD for each gap.",
+          "heading": "REMOTE LEARNING HABITS",
+          "segments": [
+            { "text": "Students with a dedicated ", "gap": 8, "after": " score better in concentration tests." },
+            { "text": "Turning off phone ", "gap": 9, "after": " reduces mental fatigue." },
+            { "text": "Reviewing handwritten notes before ", "gap": 10, "after": " improves memory retention." }
+          ],
+          "answers": { "8": ["desk"], "9": ["notifications"], "10": ["sleep"] }
+        }
+      }
+    }
+  ],
+  "readingExtra": [
+    {
+      "id": "re-6",
+      "number": 6,
+      "title": "Reading Drill #6 — Space Debris & Micro-Habits",
+      "source": "NF CEFR",
+      "difficulty": 4,
+      "durationMin": 20,
+      "parts": {
+        "part1": {
+          "title": "Part 1 · Gap Fill (Questions 1–5)",
+          "instructions": "Fill each gap with ONE word from the rest of the text.",
+          "text": "Every day, thousands of tiny fragments of old satellites orbit Earth at incredible speeds. Scientists call this space {{1}}. Even a piece of metal the size of a marble can damage an active {{2}} because it travels faster than a bullet. Space agencies now use powerful radar systems to {{3}} larger objects and warn astronauts aboard the International Space Station. Engineers are also testing robotic arms and magnetic nets to {{4}} useless satellites out of orbit so they burn up safely in the {{5}}.",
+          "answers": { "1": ["debris"], "2": ["satellite"], "3": ["track"], "4": ["pull"], "5": ["atmosphere"] }
+        },
+        "part4": {
+          "title": "Part 4 · Comprehension & True/False/Not Given (Questions 6–10)",
+          "passageTitle": "THE POWER OF MICRO-HABITS",
+          "passage": "Many people begin a new year with ambitious resolutions—running ten kilometers daily or reading fifty books—only to abandon them by February. Behavioral scientists argue that willpower alone rarely sustains drastic lifestyle changes because the human brain resists sudden high-effort routines.\n\nInstead, researchers recommend 'micro-habits': tiny actions that take less than two minutes, such as reading two pages before bed or doing five push-ups after brushing your teeth. Because these steps feel effortless, they bypass mental resistance and gradually build a consistent identity. Over twelve months, reading just five pages a day equals nearly two thousand pages—roughly eight full books—without ever triggering burnout.",
+          "mcqs": [
+            { "num": 6, "stem": "Why do many ambitious resolutions fail by February?", "options": { "A": "People forget their goals.", "B": "The brain resists sudden high-effort changes.", "C": "Books are too expensive." }, "answer": ["B"] },
+            { "num": 7, "stem": "What is the main advantage of a two-minute micro-habit?", "options": { "A": "It bypasses mental resistance.", "B": "It requires intense willpower.", "C": "It replaces sleep." }, "answer": ["A"] }
+          ],
+          "tfni": [
+            { "num": 8, "stem": "Reading five pages a day can result in roughly eight books per year.", "answer": ["A"] },
+            { "num": 9, "stem": "Micro-habits must take at least thirty minutes daily.", "answer": ["B"] },
+            { "num": 10, "stem": "Morning exercise is always more effective than evening exercise.", "answer": ["C"] }
+          ]
+        }
+      }
+    }
+  ],
+  "vocabCards": [
+    { "word": "Ubiquitous", "uz": "Hamma joyda uchraydigan", "level": "C1", "example": "Smartphones have become ubiquitous in modern classrooms." },
+    { "word": "Mitigate", "uz": "Yumshatmoq, kamaytirmoq", "level": "C1", "example": "Green parks help mitigate urban air pollution." },
+    { "word": "Unprecedented", "uz": "Misli ko'rilmagan", "level": "C1", "example": "Remote learning saw unprecedented growth after 2020." },
+    { "word": "Counterproductive", "uz": "Aks natija beradigan", "level": "C1", "example": "Total bans without education can be counterproductive." },
+    { "word": "Disproportionate", "uz": "Nomutanosib, haddan tashqari", "level": "C1", "example": "Some penalties have a disproportionate impact on youth." },
+    { "word": "Cognitive", "uz": "Aqliy, idrokka oid", "level": "C1", "example": "Constant notifications cause severe cognitive distraction." },
+    { "word": "Sustainable", "uz": "Barqaror, uzoq muddatli", "level": "B2", "example": "Solar energy is a sustainable alternative to fossil fuels." },
+    { "word": "Foster", "uz": "Rag'batlantirmoq, rivojlantirmoq", "level": "C1", "example": "Group projects foster teamwork and mutual respect." },
+    { "word": "Compromise", "uz": "Putur yetkazmoq / murosa qilmoq", "level": "C1", "example": "Cheating compromises academic integrity." },
+    { "word": "Exhilarating", "uz": "Hayajonli, ruhlantiruvchi", "level": "C1", "example": "Mountain hiking can be an exhilarating experience." }
+  ]
+}

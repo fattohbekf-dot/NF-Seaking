@@ -1,0 +1,803 @@
+{
+  "module": "listening",
+  "tests": [
+    {
+      "id": "li-1",
+      "number": 1,
+      "title": "Listening Mock #1 — Environment & Countryside (Mock 17)",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 35,
+      "audioUrl": "/media/audio/listening_1.mp3",
+      "parts": {
+        "part1": {
+          "title": "Part 1 · Short Replies (Questions 1–8)",
+          "instructions": "You will hear some sentences. You will hear each sentence twice. Choose the correct reply to each sentence (A, B, or C).",
+          "example": { "text": "0. A) Sure, of course.  B) No, it isn't.  C) Yes, you can.", "answer": "B" },
+          "questions": [
+            { "num": 1, "options": { "A": "Absolutely, swimming isn't good.", "B": "No, I can't swim.", "C": "Definitely, swimming is fantastic." }, "answer": ["C"] },
+            { "num": 2, "options": { "A": "I don't think so – they're very exciting!", "B": "Oh dear – I'm sorry.", "C": "Oh no – are they interesting?" }, "answer": ["A"] },
+            { "num": 3, "options": { "A": "That's right.", "B": "I'm afraid not.", "C": "Is now a good time?" }, "answer": ["A"] },
+            { "num": 4, "options": { "A": "I'm fine, thanks.", "B": "It's alright.", "C": "That's true." }, "answer": ["C"] },
+            { "num": 5, "options": { "A": "I'm sorry, but I don't think so.", "B": "Oh dear, never mind.", "C": "Oh well, it's not your fault." }, "answer": ["A"] },
+            { "num": 6, "options": { "A": "It's fine.", "B": "Exactly.", "C": "I'm sorry." }, "answer": ["B"] },
+            { "num": 7, "options": { "A": "You're absolutely right, it is really boring.", "B": "I'm sorry, but it is boring.", "C": "Oh please, it is boring." }, "answer": ["A"] },
+            { "num": 8, "options": { "A": "I'm afraid not.", "B": "I'm not sure about that.", "C": "I'm sorry, but no." }, "answer": ["B"] }
+          ]
+        },
+        "part2": {
+          "title": "Part 2 · Gap Fill (Questions 9–14)",
+          "instructions": "You will hear someone giving a talk. For each question, fill in the missing information in the numbered space. Write ONE WORD and / or A NUMBER for each answer.",
+          "heading": "HOW TO HELP THE ENVIRONMENT",
+          "intro": "You will hear a radio presenter called Erica talking about how we can help the environment.",
+          "segments": [
+            { "text": "Remember that when we're ", "gap": 9, "after": " we always have the choice to buy something somewhere else." },
+            { "text": "Take ", "gap": 10, "after": " bags with you the next time you go shopping." },
+            { "text": "Recycle unwanted things by giving them to ", "gap": 11, "after": " shops." },
+            { "text": "See how you might be able to help with ", "gap": 12, "after": " problems where you live." },
+            { "text": "Ask your friends to help you clear rubbish and litter from ", "gap": 13, "after": " and streets in your area." },
+            { "text": "Try car-sharing with your ", "gap": 14, "after": " if you work in the same area." }
+          ],
+          "answers": {
+            "9": ["day", "shopping"],
+            "10": ["small", "reusable", "cloth", "fabric"],
+            "11": ["colorful", "charity", "secondhand"],
+            "12": ["carpet", "environmental", "local"],
+            "13": ["soaked", "parks"],
+            "14": ["photos", "colleagues", "friends"]
+          },
+          "keyNote": "Official Answer Sheet key: 9. day, 10. small, 11. colorful, 12. carpet, 13. soaked, 14. photos (PDF alternative context words also accepted)."
+        },
+        "part3": {
+          "title": "Part 3 · Speaker Matching (Questions 15–18)",
+          "instructions": "You will hear people speaking in different situations. Match each speaker (15–18) to the description they give about another person (A–F). There are TWO EXTRA options which you do not need to use.",
+          "options": {
+            "A": "A clothing designer",
+            "B": "A tailor",
+            "C": "A clothing shop assistant",
+            "D": "A shop owner",
+            "E": "A shoemaker",
+            "F": "A web site designer"
+          },
+          "questions": [
+            { "num": 15, "label": "Speaker 1", "answer": ["A"] },
+            { "num": 16, "label": "Speaker 2", "answer": ["B"] },
+            { "num": 17, "label": "Speaker 3", "answer": ["C"] },
+            { "num": 18, "label": "Speaker 4", "answer": ["E"] }
+          ]
+        },
+        "part4": {
+          "title": "Part 4 · Map Labelling (Questions 19–23)",
+          "instructions": "You will hear someone giving a talk. Label the places (19–23) on the map (A–H). There are THREE extra options which you do not need to use.",
+          "mapImage": "/media/maps/listening_1_map.png",
+          "letters": ["A", "B", "C", "D", "E", "F", "G", "H"],
+          "questions": [
+            { "num": 19, "label": "Reception desk", "answer": ["C"] },
+            { "num": 20, "label": "Dormitory", "answer": ["D"] },
+            { "num": 21, "label": "Kitchen", "answer": ["F"] },
+            { "num": 22, "label": "Library", "answer": ["A"] },
+            { "num": 23, "label": "Biology room", "answer": ["B"] }
+          ]
+        },
+        "part5": {
+          "title": "Part 5 · Three Extracts (Questions 24–29)",
+          "instructions": "You will hear three extracts. Choose the correct answer (A, B or C) for each question (24–29). There are TWO questions for each extract.",
+          "extracts": [
+            {
+              "name": "Extract One",
+              "context": "You hear two students talking about a project for their professor, Dr. James.",
+              "questions": [
+                {
+                  "num": 24,
+                  "stem": "The student the girl spoke to while she was researching the project ...",
+                  "options": { "A": "works in the library.", "B": "was able to help her.", "C": "was researching the same topic." },
+                  "answer": ["B"]
+                },
+                {
+                  "num": 25,
+                  "stem": "Both speakers agree that Dr James ...",
+                  "options": { "A": "is too serious when he gives lectures.", "B": "is very strict with students who don't meet deadlines.", "C": "doesn't often hand out high grades." },
+                  "answer": ["C"]
+                }
+              ]
+            },
+            {
+              "name": "Extract Two",
+              "context": "You will hear part of a meeting between a student called Mandy and her tutor.",
+              "questions": [
+                {
+                  "num": 26,
+                  "stem": "How does Mandy feel about the meeting?",
+                  "options": { "A": "She is looking forward to talking about her assignment.", "B": "She thinks it's unnecessary.", "C": "She wishes she could postpone it." },
+                  "answer": ["B"]
+                },
+                {
+                  "num": 27,
+                  "stem": "Mandy accepts her tutor's offer to give her ...",
+                  "options": { "A": "some useful references.", "B": "more time to complete the assignment.", "C": "an example of how to present the additional data." },
+                  "answer": ["A"]
+                }
+              ]
+            },
+            {
+              "name": "Extract Three",
+              "context": "You hear two students talking about a presentation they've just given.",
+              "questions": [
+                {
+                  "num": 28,
+                  "stem": "Why did they choose this topic for their presentation?",
+                  "options": { "A": "It was something they both knew a lot about.", "B": "They thought it was an original idea.", "C": "Their tutor had strongly recommended it." },
+                  "answer": ["B"]
+                },
+                {
+                  "num": 29,
+                  "stem": "What aspect of the presentation were they disappointed with?",
+                  "options": { "A": "The number of students there.", "B": "Their tutor's response.", "C": "The audience's reaction." },
+                  "answer": ["C"]
+                }
+              ]
+            }
+          ]
+        },
+        "part6": {
+          "title": "Part 6 · Lecture Note Completion (Questions 30–35)",
+          "instructions": "You will hear a part of a lecture. For each question, fill in the missing information in the numbered space. Write no more than one word for each answer.",
+          "heading": "MOVING TO THE COUNTRYSIDE",
+          "segments": [
+            { "text": "Fiona says the lack of street lights in the countryside created a contrast at night.\nSome rooms in the house can be rather ", "gap": 30, "after": " in winter." },
+            { "text": "At first, the total ", "gap": 31, "after": " made it difficult for Fiona to sleep in the house." },
+            { "text": "Fiona finds she tends to get up later in the day than when she was in the city.\nIn the countryside, Fiona sees ", "gap": 32, "after": " from her bedroom window." },
+            { "text": "Fiona sometimes finds the slowness of the internet connection where she lives rather irritating.\nOut in the countryside, Fiona sometimes can't get phone ", "gap": 33, "after": " from friends." },
+            { "text": "The nearest bus stop is almost two kilometers away from where Fiona lives.\nFiona says you need to have a ", "gap": 34, "after": " in the country, but not in the city." },
+            { "text": "Fiona won't have to travel as far to the ", "gap": 35, "after": " as she would from her old home." }
+          ],
+          "answers": {
+            "30": ["damp"],
+            "31": ["silence"],
+            "32": ["rabbits"],
+            "33": ["calls"],
+            "34": ["car"],
+            "35": ["university"]
+          }
+        }
+      }
+    },
+    {
+      "id": "li-2",
+      "number": 2,
+      "title": "Listening Mock #2 — Mexico & Fabric Design (Mock 15)",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 35,
+      "audioUrl": "/media/audio/listening_2.mp3",
+      "parts": {
+        "part1": {
+          "title": "Part 1 · Short Replies (Questions 1–8)",
+          "instructions": "You will hear some sentences. You will hear each sentence twice. Choose the correct reply to each sentence (A, B, or C).",
+          "example": { "text": "0. A) Sure, of course.  B) No, it isn't.  C) Yes, you can.", "answer": "B" },
+          "questions": [
+            { "num": 1, "options": { "A": "I couldn't.", "B": "This app is harmful.", "C": "Sure, I can." }, "answer": ["C"] },
+            { "num": 2, "options": { "A": "I always love TV.", "B": "Mainly historical videos.", "C": "Absolutely, I am." }, "answer": ["B"] },
+            { "num": 3, "options": { "A": "Can I help her?", "B": "It's pretty though.", "C": "I can try to help." }, "answer": ["C"] },
+            { "num": 4, "options": { "A": "Absolutely, my friend's performing.", "B": "You have to go there.", "C": "I have heard that place was really good." }, "answer": ["A"] },
+            { "num": 5, "options": { "A": "I did well, actually.", "B": "I was quite nervous.", "C": "I'll study harder." }, "answer": ["A"] },
+            { "num": 6, "options": { "A": "Yes, I am thinking about joining art class.", "B": "I really have to sign it, haven't I?", "C": "Oh yes, I have always wanted to clubbing." }, "answer": ["A"] },
+            { "num": 7, "options": { "A": "Oh, no!", "B": "Congratulations!", "C": "Oops!" }, "answer": ["B"] },
+            { "num": 8, "options": { "A": "You have to try out the racing game we talked about.", "B": "It's pretty on brand of him to buy it.", "C": "Wow, congratulations!" }, "answer": ["A"] }
+          ]
+        },
+        "part2": {
+          "title": "Part 2 · Gap Fill (Questions 9–14)",
+          "instructions": "You will hear someone giving a talk. For each question, fill in the missing information in the numbered space. Write ONE WORD and / or A NUMBER for each answer.",
+          "heading": "JULIE'S TRIP TO MEXICO",
+          "intro": "Listen to Julie talking about her trip to Mexico.",
+          "segments": [
+            { "text": "On the first day, Julie spent most of her time on the ", "gap": 9, "after": "." },
+            { "text": "The purpose of the bus tour was to visit the ", "gap": 10, "after": " in Yucatan." },
+            { "text": "The Maya people had a strong understanding of ", "gap": 11, "after": "." },
+            { "text": "Julie thought the tacos she ate for lunch were very ", "gap": 12, "after": "." },
+            { "text": "Julie bought a ", "gap": 13, "after": " that she found in an old store." },
+            { "text": "Julie recommends that people should take ", "gap": 14, "after": " to visit Mexico properly." }
+          ],
+          "answers": {
+            "9": ["beach"],
+            "10": ["pyramids", "mayan pyramids"],
+            "11": ["astronomy"],
+            "12": ["spicy", "hot"],
+            "13": ["lamp"],
+            "14": ["two", "two weeks"]
+          }
+        },
+        "part3": {
+          "title": "Part 3 · Speaker Matching (Questions 15–18)",
+          "instructions": "You will hear people speaking in different situations. Match each speaker (15–18) to the reason/description (A–F). There are TWO EXTRA options which you do not need to use.",
+          "options": {
+            "A": "to keep costs down",
+            "B": "to be able to act spontaneously",
+            "C": "to travel in an eco-friendly way",
+            "D": "to get inspiration for a hobby",
+            "E": "to look for job opportunities",
+            "F": "to become independent"
+          },
+          "questions": [
+            { "num": 15, "label": "Speaker 1", "answer": ["F"] },
+            { "num": 16, "label": "Speaker 2", "answer": ["B"] },
+            { "num": 17, "label": "Speaker 3", "answer": ["A"] },
+            { "num": 18, "label": "Speaker 4", "answer": ["D"] }
+          ]
+        },
+        "part4": {
+          "title": "Part 4 · Map Labelling (Questions 19–23)",
+          "instructions": "You will hear someone giving a talk. Label the places (19–23) on the map (A–H). There are THREE extra options which you do not need to use.",
+          "mapImage": "/media/maps/listening_2_map.png",
+          "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
+          "questions": [
+            { "num": 19, "label": "bike racks", "answer": ["G"] },
+            { "num": 20, "label": "luggage lockers", "answer": ["B"] },
+            { "num": 21, "label": "chemist's", "answer": ["C"] },
+            { "num": 22, "label": "toilet", "answer": ["F"] },
+            { "num": 23, "label": "news agency", "answer": ["D"] }
+          ]
+        },
+        "part5": {
+          "title": "Part 5 · Three Extracts (Questions 24–29)",
+          "instructions": "You will hear three extracts. Choose the correct answer (A, B or C) for each question (24–29).",
+          "extracts": [
+            {
+              "name": "Extract One",
+              "context": "You hear two friends, Jeanette and David, talking about playing the guitar.",
+              "questions": [
+                {
+                  "num": 24,
+                  "stem": "What does Jeanette say about being motivated to practise playing the guitar?",
+                  "options": { "A": "Not wanting to practise sometimes is normal.", "B": "Studying how to increase motivation is a waste of time.", "C": "There is no link between feeling motivated and musical ability." },
+                  "answer": ["B"]
+                },
+                {
+                  "num": 25,
+                  "stem": "Why did David take up playing the guitar as a hobby?",
+                  "options": { "A": "to improve his maths skills", "B": "to feel less stressed about his college course", "C": "to be able to concentrate for longer" },
+                  "answer": ["C"]
+                }
+              ]
+            },
+            {
+              "name": "Extract Two",
+              "context": "You hear two engineers who work in the same company talking on the radio about new technology and roads.",
+              "questions": [
+                {
+                  "num": 26,
+                  "stem": "At the moment, the man is working on new technology for",
+                  "options": { "A": "road markings.", "B": "electric lights on roads.", "C": "a special type of road surface." },
+                  "answer": ["B"]
+                },
+                {
+                  "num": 27,
+                  "stem": "What is the woman doing when she talks about roads made of glass?",
+                  "options": { "A": "reassuring listeners that these roads are safe", "B": "clarifying what the man said about these roads", "C": "outlining a potential problem with these roads" },
+                  "answer": ["A"]
+                }
+              ]
+            },
+            {
+              "name": "Extract Three",
+              "context": "You hear two sociologists talking about disagreeing.",
+              "questions": [
+                {
+                  "num": 28,
+                  "stem": "Why does the woman think disagreeing is a complex topic?",
+                  "options": { "A": "People can feel a range of emotions when others disagree with them.", "B": "People express disagreement differently depending on their age.", "C": "People's reactions to disagreeing depend on their culture." },
+                  "answer": ["A"]
+                },
+                {
+                  "num": 29,
+                  "stem": "What did the man do when a colleague disagreed with him?",
+                  "options": { "A": "asked questions to try to understand the reasons", "B": "repeated his opinion politely", "C": "attempted to change the subject" },
+                  "answer": ["C"]
+                }
+              ]
+            }
+          ]
+        },
+        "part6": {
+          "title": "Part 6 · Lecture Note Completion (Questions 30–35)",
+          "instructions": "You will hear a part of a lecture. Write no more than one word for each answer.",
+          "heading": "INSPIRATION FOR FABRIC DESIGN",
+          "segments": [
+            { "text": "Pedro believes that some types of film are better sources of inspiration than others, especially ", "gap": 30, "after": " films." },
+            { "text": "Pedro recommends that designers should look carefully at the ", "gap": 31, "after": " of the food when they eat out." },
+            { "text": "Pedro gets ideas by listening to music and visualising what he calls a mental image of the music.\nPedro is often stimulated by the different ", "gap": 32, "after": " of objects in the natural world." },
+            { "text": "What surprised Pedro most was when a colleague used a ", "gap": 33, "after": " game for inspiration." },
+            { "text": "Pedro says that studying the balance of colours in photos can be helpful.\nPedro uses the word ", "gap": 34, "after": " to describe the Art Deco style of architecture, which he particularly appreciates." },
+            { "text": "According to Pedro, fabric which has been influenced by ", "gap": 35, "after": " can look stunning for jackets." }
+          ],
+          "answers": {
+            "30": ["historical"],
+            "31": ["presentation"],
+            "32": ["textures"],
+            "33": ["board"],
+            "34": ["elegant"],
+            "35": ["packaging"]
+          }
+        }
+      }
+    },
+    {
+      "id": "li-3",
+      "number": 3,
+      "title": "Listening Mock #3 — Venice & Chocolate (Mock 30)",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 35,
+      "audioUrl": "/media/audio/listening_3.mp3",
+      "parts": {
+        "part1": {
+          "title": "Part 1 · Short Replies (Questions 1–8)",
+          "instructions": "You will hear some sentences. Choose the correct reply to each sentence (A, B, or C).",
+          "questions": [
+            { "num": 1, "options": { "A": "Pleasure's all mine.", "B": "Well, it seems so.", "C": "How are you doing now?" }, "answer": ["A"] },
+            { "num": 2, "options": { "A": "No, sorry I can't.", "B": "Yes, of course.", "C": "So do I." }, "answer": ["B"] },
+            { "num": 3, "options": { "A": "Lots of times.", "B": "Yes, I have finished.", "C": "No, I couldn't." }, "answer": ["A"] },
+            { "num": 4, "options": { "A": "You can buy a new sandwich.", "B": "Help yourself.", "C": "I would to order a new drink." }, "answer": ["C"] },
+            { "num": 5, "options": { "A": "I'll pay them off right now.", "B": "I'll make you pay now.", "C": "You'll pay for what you have done." }, "answer": ["A"] },
+            { "num": 6, "options": { "A": "Yes, I didn't", "B": "No, but I'm happy for them.", "C": "What is it?" }, "answer": ["B"] },
+            { "num": 7, "options": { "A": "It'll be 10$.", "B": "I'll take you.", "C": "55 minutes." }, "answer": ["C"] },
+            { "num": 8, "options": { "A": "Get some rest.", "B": "That's crazy.", "C": "Impossible!" }, "answer": ["A"] }
+          ]
+        },
+        "part2": {
+          "title": "Part 2 · Gap Fill (Questions 9–14)",
+          "instructions": "You will hear someone giving a talk. Write ONE WORD and / or A NUMBER for each answer.",
+          "heading": "Julie's trip to Venice",
+          "intro": "You will hear a student called Julie talking to her class about her trip to Venice.",
+          "segments": [
+            { "text": "You can use bus, ", "gap": 9, "after": " or boat to go to Venice from the airport." },
+            { "text": "Julie and her parents started their journey to Arsenale at ", "gap": 10, "after": "." },
+            { "text": "The museum card costs £", "gap": 11, "after": "." },
+            { "text": "Julie's favourite place to walk was over ", "gap": 12, "after": "." },
+            { "text": "The best food to eat in Venice is ", "gap": 13, "after": "." },
+            { "text": "Julie's parents bought some toy ", "gap": 14, "after": " for her relatives." }
+          ],
+          "answers": {
+            "9": ["train"],
+            "10": ["10:15", "10.15"],
+            "11": ["30", "thirty"],
+            "12": ["bridges"],
+            "13": ["fish"],
+            "14": ["boats"]
+          }
+        },
+        "part3": {
+          "title": "Part 3 · Speaker Matching (Questions 15–18)",
+          "instructions": "Match each speaker (15–18) to the options (A–F). There are TWO EXTRA options.",
+          "options": {
+            "A": "a personal recommendation",
+            "B": "a modern facility",
+            "C": "its distinctive architecture",
+            "D": "its convenient location",
+            "E": "the support network provided",
+            "F": "its international reputation"
+          },
+          "questions": [
+            { "num": 15, "label": "Speaker 1", "answer": ["B"] },
+            { "num": 16, "label": "Speaker 2", "answer": ["C"] },
+            { "num": 17, "label": "Speaker 3", "answer": ["F"] },
+            { "num": 18, "label": "Speaker 4", "answer": ["E"] }
+          ]
+        },
+        "part4": {
+          "title": "Part 4 · Map Labelling (Questions 19–23)",
+          "instructions": "Label the places (19–23) on the map (A–H). There are THREE extra options.",
+          "mapImage": "/media/maps/listening_3_map.png",
+          "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
+          "questions": [
+            { "num": 19, "label": "New office space", "answer": ["B"] },
+            { "num": 20, "label": "Stores", "answer": ["F"] },
+            { "num": 21, "label": "Finance", "answer": ["C"] },
+            { "num": 22, "label": "Cafe", "answer": ["E"] },
+            { "num": 23, "label": "IT department", "answer": ["D"] }
+          ]
+        },
+        "part5": {
+          "title": "Part 5 · Three Extracts (Questions 24–29)",
+          "instructions": "Choose the correct answer (A, B or C) for each question (24–29).",
+          "extracts": [
+            {
+              "name": "Extract One",
+              "context": "You hear part of a radio interview with a product designer called Charles Loughlan.",
+              "questions": [
+                {
+                  "num": 24,
+                  "stem": "How does Charles feel about designers who put their names on products?",
+                  "options": { "A": "He understands their basic needs.", "B": "He is dismissive of their motives.", "C": "He admires their business skills." },
+                  "answer": ["B"]
+                },
+                {
+                  "num": 25,
+                  "stem": "What does Charles suggest about a good product?",
+                  "options": { "A": "Its appearance should reflect its function.", "B": "It should encourage a desire to possess it.", "C": "Its ecological impact should be considered." },
+                  "answer": ["A"]
+                }
+              ]
+            },
+            {
+              "name": "Extract Two",
+              "context": "You hear two friends discussing a TV interview with an actress called Celia Dent.",
+              "questions": [
+                {
+                  "num": 26,
+                  "stem": "They agree that the interviewer made the mistake of",
+                  "options": { "A": "dominating the discussion.", "B": "asking predictable questions.", "C": "failing to listen fully to answers." },
+                  "answer": ["B"]
+                },
+                {
+                  "num": 27,
+                  "stem": "The man says that certain film stars can be difficult to interview because",
+                  "options": { "A": "they generally show a lack of spontaneity.", "B": "they're unwilling to reveal their true personality.", "C": "they're too anxious to promote their latest work." },
+                  "answer": ["B"]
+                }
+              ]
+            },
+            {
+              "name": "Extract Three",
+              "context": "You hear two freelance journalists talking about their work.",
+              "questions": [
+                {
+                  "num": 28,
+                  "stem": "When talking about how he tackles a creative writing task, the man",
+                  "options": { "A": "points out how easily he can assume the right frame of mind.", "B": "tries to justify his antisocial behaviour when working.", "C": "admits that frequent breaks can be beneficial." },
+                  "answer": ["B"]
+                },
+                {
+                  "num": 29,
+                  "stem": "What does the woman say about her earlier writing?",
+                  "options": { "A": "She feels she no longer fully relates to it.", "B": "She tends to draw on similar themes in her current work.", "C": "She highlights the improvements she's noticed in her work." },
+                  "answer": ["A"]
+                }
+              ]
+            }
+          ]
+        },
+        "part6": {
+          "title": "Part 6 · Lecture Note Completion (Questions 30–35)",
+          "instructions": "Write no more than one word for each answer.",
+          "heading": "WORKING WITH CHOCOLATE",
+          "segments": [
+            { "text": "Janine trained as a chemist before working for her current employer.\nJanine found her background particularly helpful when working on a project to put ", "gap": 30, "after": " into chocolate." },
+            { "text": "Janine uses the word ", "gap": 31, "after": " to describe chocolate as a substance to work with." },
+            { "text": "Janine mentions the method of ", "gap": 32, "after": " the cocoa beans as a variable affecting the taste of her chocolate." },
+            { "text": "Janine says that ideas for new types of chocolate generally come from her company's ", "gap": 33, "after": " department." },
+            { "text": "Janine says the staff responsible for packaging play a surprisingly important role in developing a new chocolate product.\nJanine gives the example of ", "gap": 34, "after": " as a group that need to be considered when designing the label for a product." },
+            { "text": "Janine thinks that ", "gap": 35, "after": " is the most essential quality needed for her job." }
+          ],
+          "answers": {
+            "30": ["bubbles"],
+            "31": ["problematic"],
+            "32": ["drying"],
+            "33": ["marketing"],
+            "34": ["vegetarians"],
+            "35": ["initiative"]
+          }
+        }
+      }
+    },
+    {
+      "id": "li-4",
+      "number": 4,
+      "title": "Listening Mock #4 — Sports Festival & Skydiving (Mock 11)",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 35,
+      "audioUrl": "/media/audio/listening_4.mp3",
+      "parts": {
+        "part1": {
+          "title": "Part 1 · Short Replies (Questions 1–8)",
+          "instructions": "Choose the correct reply to each sentence (A, B, or C).",
+          "questions": [
+            { "num": 1, "options": { "A": "I think that's too late.", "B": "OK, I like that place.", "C": "Sure, when?" }, "answer": ["C"] },
+            { "num": 2, "options": { "A": "I'm British.", "B": "I am Dani.", "C": "I'm fine." }, "answer": ["B"] },
+            { "num": 3, "options": { "A": "I like it, thanks.", "B": "No problem.", "C": "So far, so good." }, "answer": ["C"] },
+            { "num": 4, "options": { "A": "There's a few mistakes.", "B": "There's John.", "C": "It's nothing, really." }, "answer": ["A"] },
+            { "num": 5, "options": { "A": "Sorry, I don't have enough money.", "B": "Can you get me some too?", "C": "It's alright, thanks." }, "answer": ["A"] },
+            { "num": 6, "options": { "A": "Ok, here it is.", "B": "50 dollars.", "C": "How about this one?" }, "answer": ["A"] },
+            { "num": 7, "options": { "A": "Yeah I know.", "B": "About 2 weeks.", "C": "July 5th." }, "answer": ["B"] },
+            { "num": 8, "options": { "A": "Can you get me some staplers too?", "B": "Where are you going?", "C": "When will you arrive?" }, "answer": ["A"] }
+          ]
+        },
+        "part2": {
+          "title": "Part 2 · Gap Fill (Questions 9–14)",
+          "instructions": "Write ONE WORD and / or A NUMBER for each answer.",
+          "heading": "SPORTS FESTIVAL",
+          "intro": "You will hear a radio presenter talking about a sports festival.",
+          "segments": [
+            { "text": "The Date: 30th June – ", "gap": 9, "after": " July" },
+            { "text": "Location: Prospect ", "gap": 10, "after": "" },
+            { "text": "Time: 12 p.m. – ", "gap": 11, "after": " p.m." },
+            { "text": "Workshops include: skateboarding, break-dancing, extreme ", "gap": 12, "after": "" },
+            { "text": "Look on the website for a timetable and a ", "gap": 13, "after": "" },
+            { "text": "Indoor ", "gap": 14, "after": " games: Central Leisure" }
+          ],
+          "answers": {
+            "9": ["13th", "thirteenth", "13"],
+            "10": ["park"],
+            "11": ["6", "six"],
+            "12": ["cycling"],
+            "13": ["map"],
+            "14": ["team"]
+          }
+        },
+        "part3": {
+          "title": "Part 3 · Speaker Matching (Questions 15–18)",
+          "instructions": "Match each speaker (15–18) to the description they give about another person (A–F).",
+          "options": {
+            "A": "stewardess",
+            "B": "swimmer",
+            "C": "athlete",
+            "D": "doctor",
+            "E": "train driver",
+            "F": "journalist"
+          },
+          "questions": [
+            { "num": 15, "label": "Speaker 1", "answer": ["C"] },
+            { "num": 16, "label": "Speaker 2", "answer": ["F"] },
+            { "num": 17, "label": "Speaker 3", "answer": ["E"] },
+            { "num": 18, "label": "Speaker 4", "answer": ["A"] }
+          ]
+        },
+        "part4": {
+          "title": "Part 4 · Map Labelling (Questions 19–23)",
+          "instructions": "Label the places (19–23) on the map (A–H).",
+          "mapImage": "/media/maps/listening_4_map.png",
+          "letters": ["A", "B", "C", "D", "E", "F", "G", "H"],
+          "questions": [
+            { "num": 19, "label": "Starting point for walking the walls", "answer": ["H"] },
+            { "num": 20, "label": "Bow and arrow display", "answer": ["D"] },
+            { "num": 21, "label": "Hunting birds display", "answer": ["F"] },
+            { "num": 22, "label": "Traditional dancing", "answer": ["A"] },
+            { "num": 23, "label": "Shop", "answer": ["E"] }
+          ]
+        },
+        "part5": {
+          "title": "Part 5 · Three Extracts (Questions 24–29)",
+          "instructions": "Choose the correct answer (A, B or C) for each question (24–29).",
+          "extracts": [
+            {
+              "name": "Extract One",
+              "context": "You overhear a man telling a friend about a trip to the theatre.",
+              "questions": [
+                {
+                  "num": 24,
+                  "stem": "The man says that the theatre",
+                  "options": { "A": "had recently moved.", "B": "was overcrowded.", "C": "was unusually small." },
+                  "answer": ["C"]
+                },
+                {
+                  "num": 25,
+                  "stem": "The man criticises the actors for",
+                  "options": { "A": "lacking enthusiasm.", "B": "forgetting their lines.", "C": "wearing inappropriate make-up." },
+                  "answer": ["B"]
+                }
+              ]
+            },
+            {
+              "name": "Extract Two",
+              "context": "You hear a media interview with a tour operator at a conference on 'responsible' tourism.",
+              "questions": [
+                {
+                  "num": 26,
+                  "stem": "What distinctive feature of his company is the tour operator keen to stress?",
+                  "options": { "A": "It is responsive to local employment needs.", "B": "It designs tours for selected groups and special interests.", "C": "It makes limited use of non-renewable sources of energy." },
+                  "answer": ["A"]
+                },
+                {
+                  "num": 27,
+                  "stem": "He makes the point that the majority of tourists are now",
+                  "options": { "A": "conscious of a greater need for social justice.", "B": "willing to pay additional amounts for responsible tourism.", "C": "unaware that the choices they make have far-reaching effects." },
+                  "answer": ["C"]
+                }
+              ]
+            },
+            {
+              "name": "Extract Three",
+              "context": "You hear two local radio presenters, Laura and Steve, talking about an upcoming rugby match.",
+              "questions": [
+                {
+                  "num": 28,
+                  "stem": "What do they agree about?",
+                  "options": { "A": "The ticket allocation has been unfair.", "B": "The final result is almost impossible to predict.", "C": "The absence of certain players will make for a less exciting game." },
+                  "answer": ["B"]
+                },
+                {
+                  "num": 29,
+                  "stem": "Listeners who are planning to go to Australia to see the match should",
+                  "options": { "A": "organise their accommodation in advance.", "B": "join the official fan club to reduce their travelling costs.", "C": "bring their children along to introduce them to the sport." },
+                  "answer": ["A"]
+                }
+              ]
+            }
+          ]
+        },
+        "part6": {
+          "title": "Part 6 · Lecture Note Completion (Questions 30–35)",
+          "instructions": "Write no more than one word for each answer.",
+          "heading": "SKYDIVING",
+          "segments": [
+            { "text": "Kate says that in the USA people from a variety of age groups enjoy skydiving.\nKate first tried skydiving when she was a ", "gap": 30, "after": " and it cost relatively little." },
+            { "text": "Kate says skydiving can help overcome fear of ", "gap": 31, "after": " and increase confidence." },
+            { "text": "More people are buying skydiving equipment from ", "gap": 32, "after": " these days." },
+            { "text": "Kate recently bought a ", "gap": 33, "after": " at a bargain price." },
+            { "text": "To become an instructor, a skydiver must have done at least ", "gap": 34, "after": " previous jumps." },
+            { "text": "You can find the Parachute Association by contacting the nearest ", "gap": 35, "after": ".\nKate advises people to spend a period of several months learning to skydive." }
+          ],
+          "answers": {
+            "30": ["student"],
+            "31": ["heights"],
+            "32": ["websites"],
+            "33": ["helmet"],
+            "34": ["2000", "2,000"],
+            "35": ["airport"]
+          }
+        }
+      }
+    },
+    {
+      "id": "li-5",
+      "number": 5,
+      "title": "Listening Mock #5 — Tashkent Tours & Beni Hassan (Mock 12)",
+      "source": "Halikulov Multilevel",
+      "difficulty": 5,
+      "durationMin": 35,
+      "audioUrl": "/media/audio/listening_5.mp3",
+      "parts": {
+        "part1": {
+          "title": "Part 1 · Short Replies (Questions 1–8)",
+          "instructions": "Choose the correct reply to each sentence (A, B, or C).",
+          "questions": [
+            { "num": 1, "options": { "A": "What is going on?", "B": "I can't work right now.", "C": "Pretty much the same." }, "answer": ["C"] },
+            { "num": 2, "options": { "A": "Yes, and the ending was wild!", "B": "I couldn't sleep last night.", "C": "I haven't caught them yet." }, "answer": ["A"] },
+            { "num": 3, "options": { "A": "Not sure yet.", "B": "Maybe, I don't know.", "C": "Me too." }, "answer": ["C"] },
+            { "num": 4, "options": { "A": "Absolutely!", "B": "Hey, how've you been?", "C": "Busy, but good!" }, "answer": ["B"] },
+            { "num": 5, "options": { "A": "Oh, tell me!", "B": "Oof, that's too bad!", "C": "Wow, this can't be happening!" }, "answer": ["A"] },
+            { "num": 6, "options": { "A": "Nothing much, honestly.", "B": "What do you recommend?", "C": "I didn't read the latest news." }, "answer": ["A"] },
+            { "num": 7, "options": { "A": "What about you?", "B": "Eh, can't complain.", "C": "Not everything." }, "answer": ["B"] },
+            { "num": 8, "options": { "A": "Thanks for the head's up,", "B": "No problem!", "C": "Remind me later." }, "answer": ["A"] }
+          ]
+        },
+        "part2": {
+          "title": "Part 2 · Gap Fill (Questions 9–14)",
+          "instructions": "Write ONE WORD and / or A NUMBER for each answer.",
+          "heading": "TASHKENT TOURS",
+          "intro": "Tashkent is famous for its rich history, vibrant culture, ancient and modern attractions.",
+          "segments": [
+            { "text": "Islamic architecture: Khast Imam Complex – historical and ", "gap": 9, "after": " site." },
+            { "text": "It has one of the oldest Quran, believed to date back to the ", "gap": 10, "after": " century." },
+            { "text": "Chorsu Bazaar: has a lot of purchasable goods such as ", "gap": 11, "after": " and handicraft." },
+            { "text": "Can taste traditional meals, particularly ", "gap": 12, "after": "." },
+            { "text": "Tashkent TV Tower: You can get into observation deck to see ", "gap": 13, "after": " views of the city." },
+            { "text": "Various Tours include: guided city, ", "gap": 14, "after": " and lastly food tours." }
+          ],
+          "answers": {
+            "9": ["religious"],
+            "10": ["7th", "seventh", "7"],
+            "11": ["spices"],
+            "12": ["plov", "palov"],
+            "13": ["panoramic"],
+            "14": ["cultural"]
+          }
+        },
+        "part3": {
+          "title": "Part 3 · Speaker Matching (Questions 15–18)",
+          "instructions": "Match each speaker (15–18) to the options (A–F).",
+          "options": {
+            "A": "Regeneration projects.",
+            "B": "Computer courses.",
+            "C": "Community welfare programme.",
+            "D": "Dance classes.",
+            "E": "Language courses.",
+            "F": "Facilities for young people."
+          },
+          "questions": [
+            { "num": 15, "label": "Speaker 1", "answer": ["D"] },
+            { "num": 16, "label": "Speaker 2", "answer": ["E"] },
+            { "num": 17, "label": "Speaker 3", "answer": ["F"] },
+            { "num": 18, "label": "Speaker 4", "answer": ["A"] }
+          ]
+        },
+        "part4": {
+          "title": "Part 4 · Map Labelling (Questions 19–23)",
+          "instructions": "Label the places (19–23) on the map (A–H).",
+          "mapImage": "/media/maps/listening_5_map.png",
+          "letters": ["A", "B", "C", "D", "E", "F", "G", "H"],
+          "questions": [
+            { "num": 19, "label": "Farm shop", "answer": ["G"] },
+            { "num": 20, "label": "Disabled entry", "answer": ["C"] },
+            { "num": 21, "label": "Adventure playground", "answer": ["B"] },
+            { "num": 22, "label": "Kitchen gardens", "answer": ["D"] },
+            { "num": 23, "label": "The Temple of the Four Winds", "answer": ["A"] }
+          ]
+        },
+        "part5": {
+          "title": "Part 5 · Three Extracts (Questions 24–29)",
+          "instructions": "Choose the correct answer (A, B or C) for each question (24–29).",
+          "extracts": [
+            {
+              "name": "Extract One",
+              "context": "You hear Nathalie and her brother David talking about thriller movies.",
+              "questions": [
+                {
+                  "num": 24,
+                  "stem": "What is Nathalie surprised to read about thriller movies?",
+                  "options": { "A": "that very logical people tend to prefer them", "B": "that families who enjoy watching them together are happiest", "C": "that when we watch them, our bodies produce a chemical" },
+                  "answer": ["B"]
+                },
+                {
+                  "num": 25,
+                  "stem": "David thinks watching horror movies is similar to going on a short holiday because both activities",
+                  "options": { "A": "allow people to escape everyday problems.", "B": "make people feel emotionally stronger.", "C": "stimulate people's creativity." },
+                  "answer": ["C"]
+                }
+              ]
+            },
+            {
+              "name": "Extract Two",
+              "context": "You hear two architecture students discussing covered overhead walkways called 'city skyways'.",
+              "questions": [
+                {
+                  "num": 26,
+                  "stem": "What do they agree about trends in shopping?",
+                  "options": { "A": "Skyways have led to a decline in the number of city-centre shops.", "B": "Out-of-town shopping malls are less popular nowadays.", "C": "Increased deliveries from online shopping will cause problems." },
+                  "answer": ["A"]
+                },
+                {
+                  "num": 27,
+                  "stem": "What does the man think is the greatest advantage of skyways?",
+                  "options": { "A": "They are climate-controlled.", "B": "They are safe areas for pedestrians.", "C": "They are a solution to overcrowded streets." },
+                  "answer": ["C"]
+                }
+              ]
+            },
+            {
+              "name": "Extract Three",
+              "context": "You hear a radio discussion in which two educationalists, Sophia Lee and Gary Cole, are talking about sport.",
+              "questions": [
+                {
+                  "num": 28,
+                  "stem": "Gary would like to raise public awareness of how sport contributes to",
+                  "options": { "A": "a child's social development.", "B": "a child's physical health and growth.", "C": "a child's understanding of the need for rules." },
+                  "answer": ["A"]
+                },
+                {
+                  "num": 29,
+                  "stem": "Sophia says that children who do sport are more likely to",
+                  "options": { "A": "go on to further education.", "B": "have a good school attendance record.", "C": "be motivated to succeed academically." },
+                  "answer": ["C"]
+                }
+              ]
+            }
+          ]
+        },
+        "part6": {
+          "title": "Part 6 · Lecture Note Completion (Questions 30–35)",
+          "instructions": "Write no more than one word for each answer.",
+          "heading": "BENI HASSAN ARCHAEOLOGICAL SITE",
+          "segments": [
+            { "text": "The tombs that fascinate Kylie are the ones where officials who worked for the government were buried.\nThe paintings on the walls of many tombs show a good understanding of the ", "gap": 30, "after": " of animals." },
+            { "text": "Kylie explains that the paint was made by grinding up various ", "gap": 31, "after": " before it was applied to the walls." },
+            { "text": "The annual harvest, where ", "gap": 32, "after": " was gathered, is found in some of the paintings." },
+            { "text": "Kylie has found out that birds that are flying are thought to represent ", "gap": 33, "after": " in the paintings." },
+            { "text": "Animals such as ", "gap": 34, "after": " were used to help hunters catch other animals." },
+            { "text": "Kylie explains that creatures made up of two different animals show the ", "gap": 35, "after": " of the ancient people's religious beliefs." }
+          ],
+          "answers": {
+            "30": ["behaviour", "behavior"],
+            "31": ["minerals", "rocks", "stones"],
+            "32": ["grain"],
+            "33": ["invasion"],
+            "34": ["crocodiles"],
+            "35": ["complexity"]
+          }
+        }
+      }
+    }
+  ]
+}

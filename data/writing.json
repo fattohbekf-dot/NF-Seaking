@@ -1,0 +1,463 @@
+{
+  "module": "writing",
+  "tests": [
+    {
+      "id": "wr-1",
+      "number": 1,
+      "title": "Writing Test #1 — Travel Club & Vegetarian Diet",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 60,
+      "context": "You are a member of the Travel Club at your language center. You received an email from the club organizer:",
+      "receivedEmail": {
+        "from": "Travel Club Organizer",
+        "salutation": "Dear Member,",
+        "body": "We are planning our trips for next year and would like to hear your thoughts. Which city would you like to visit and why? When do you think would be the best time for the trip? Would you prefer to go with your family or just with other club members?\n\nYour suggestions will help us organize a more enjoyable trip for everyone.",
+        "closing": "Best wishes,\nTravel Club Organizer"
+      },
+      "task1_1": {
+        "label": "Task 1.1 · Short Informal Email",
+        "targetWords": "about 50 words",
+        "minWords": 40,
+        "maxWords": 75,
+        "prompt": "Write a short email to your friend (who is also a member of the travel club). Say what city you'd like to visit, when, and whether you want to go with your family. Write about 50 words.",
+        "sample": "Hi Alex,\n\nDid you get the email from our Travel Club organizer? I'm really excited about planning our next trip! I think visiting Samarkand would be an awesome choice because of its amazing historical sites. Spring would be the best time since the weather is warm. Personally, I'd prefer going just with our club members so we can hang out more together.\n\nWhat do you think?\n\nBest,\nBehruz",
+        "vocab": [
+          { "en": "Excited about", "uz": "Haqida juda xursand / hayajonda" },
+          { "en": "Awesome choice", "uz": "Ajoyib tanlov" },
+          { "en": "Historical sites", "uz": "Tarixiy obidalar / joylar" },
+          { "en": "Prefer going", "uz": "Borishni afzal ko'rmoq" },
+          { "en": "Hang out", "uz": "Birga vaqt o'tkazmoq" }
+        ]
+      },
+      "task1_2": {
+        "label": "Task 1.2 · Formal Email to Organizer",
+        "targetWords": "120–150 words",
+        "minWords": 110,
+        "maxWords": 170,
+        "prompt": "Write an email to the travel club organizer. Give your opinion about the next trip. Suggest a city to visit, explain when the best time would be, and whether it should be a family trip or not. Write 120–150 words.",
+        "sample": "Dear Travel Club Organizer,\n\nI am writing in response to your email regarding our upcoming trips for next year. I am grateful for the opportunity to share my suggestions.\n\nIn my opinion, Samarkand would be an outstanding destination for our next journey. It offers a rich cultural heritage, extraordinary architecture, and numerous historic sites that would be both educational and enjoyable for our members.\n\nRegarding the timing, I believe the best period to schedule this trip would be during late spring, around April or May. The weather during these months is mild and ideal for outdoor sightseeing, avoiding the extreme heat of summer. Furthermore, I would suggest making this an exclusive trip for club members rather than a family event. This approach will allow us to focus on team-building activities and strengthen the bonds within our group.\n\nThank you for considering my ideas. I look forward to your decision.\n\nYours sincerely,\nBehruz",
+        "vocab": [
+          { "en": "Ideal destination", "uz": "Ideal / eng mos manzil" },
+          { "en": "Architectural sites", "uz": "Me'moriy obidalar" },
+          { "en": "Exclusive trip", "uz": "Faqat ma'lum bir guruhga tegishli/xos" },
+          { "en": "Strengthen teamwork", "uz": "Jamoaviy ishlashni kuchaytirish" }
+        ]
+      },
+      "task2": {
+        "label": "Task 2 · Blog Post / Essay",
+        "targetWords": "180–200 words",
+        "minWords": 170,
+        "maxWords": 240,
+        "prompt": "You are participating in an online discussion for language learners. The question is: \"Some people say a vegetarian diet is better for health. Do you agree?\" Post your response, giving reasons and examples. Write 180–200 words.",
+        "sample": "In recent years, plant-based nutrition has gained significant popularity globally, leading many people to claim that a vegetarian diet is superior for human health. While I acknowledge the numerous benefits of consuming plant-based foods, I only partially agree with this assertion, as a balanced diet containing both plant and animal products can be equally healthy.\n\nOn the one hand, a vegetarian lifestyle offers clear wellness advantages. Plant-based diets are naturally rich in essential vitamins, fiber, and antioxidants while remaining low in saturated fats. Research consistently demonstrates that individuals who follow a plant-based diet have a lower risk of developing chronic medical conditions, such as heart disease, hypertension, and type 2 diabetes. Furthermore, focusing on vegetables, legumes, and whole grains significantly improves digestive health.\n\nOn the other hand, excluding meat entirely can lead to severe nutritional deficiencies if not carefully managed. Animal products are vital sources of complete proteins, iron, zinc, and vitamin B12, which are essential for muscle growth and energy production. Without proper planning or supplements, vegetarians often suffer from anemia and fatigue.\n\nIn conclusion, while a vegetarian diet provides substantial health benefits, it is not inherently superior to a well-balanced omnivorous diet. Overall health depends more on food quality and variety than on the total exclusion of meat.",
+        "vocab": [
+          { "en": "Plant-based nutrition", "uz": "O'simlikka asoslangan oziqlanish" },
+          { "en": "Saturated fats", "uz": "To'yingan yog'lar" },
+          { "en": "Chronic medical conditions", "uz": "Surunkali tibbiy kasalliklar" },
+          { "en": "Nutritional deficiencies", "uz": "Ozuqa moddalari yetishmovchiligi" },
+          { "en": "Omnivorous diet", "uz": "Aralash (ham o'simlik, ham go'sht) parhez" }
+        ]
+      }
+    },
+    {
+      "id": "wr-2",
+      "number": 2,
+      "title": "Writing Test #2 — Sports Club & Stress",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 60,
+      "context": "You are a member of the sport club; you received a message from the head coach:",
+      "receivedEmail": {
+        "from": "Sport Club Organizer",
+        "salutation": "Dear member,",
+        "body": "Since we have been working for a long time, it is good to review our current training sessions. What kind of sports do you suggest? What are you satisfied with and how do you feel? How can we make our sports club more fun and welcoming?\n\nYour suggestions will help us organize a more useful training.",
+        "closing": "Best wishes,\nSport Club Organizer"
+      },
+      "task1_1": {
+        "label": "Task 1.1 · Short Informal Email",
+        "targetWords": "about 50 words",
+        "minWords": 40,
+        "maxWords": 75,
+        "prompt": "Write a short email to your friend (who is also a member of the sports club). Say which sports you enjoy most, what you are satisfied with in the club, and how you feel about the training sessions. Write about 50 words.",
+        "sample": "Hi Sam,\n\nDid you check out the coach's message? I really enjoy our swimming sessions the most because they keep me energetic. The coaches are super friendly, and I feel great after every workout! However, I think we should ask for some fun team games like volleyball to mix things up a bit.\n\nTalk soon,\nBehruz",
+        "vocab": [
+          { "en": "Swimming sessions", "uz": "Suzish mashg'ulotlari" },
+          { "en": "Keep me energetic", "uz": "Meni energiyaga boy tutadi" },
+          { "en": "Super friendly", "uz": "Juda samimiy" },
+          { "en": "Team games", "uz": "Jamoaviy o'yinlar" },
+          { "en": "Mix things up", "uz": "Xilma-xillik kiritish" }
+        ]
+      },
+      "task1_2": {
+        "label": "Task 1.2 · Formal Email to Organizer",
+        "targetWords": "120–150 words",
+        "minWords": 110,
+        "maxWords": 170,
+        "prompt": "Write an email to the club organizer. Give your opinion about the current training sessions. Suggest a sport to add or keep, explain how the club could be more fun and welcoming, and mention how training sessions could be more useful for everyone. Write 120–150 words.",
+        "sample": "Dear Sport Club Organizer,\n\nI am writing to share my feedback regarding our current training sessions, as requested in your recent email. Overall, I am extremely satisfied with the professional guidance provided by our coaches and the quality of our facilities.\n\nTo make the club more dynamic, I would suggest adding basketball to our regular schedule. It is an excellent sport for improving cardiovascular fitness and teamwork. Additionally, to create a more fun and welcoming atmosphere, the club could organize monthly friendly tournaments or social gatherings where members can interact informally.\n\nFinally, training sessions could be made more useful by incorporating personalized feedback for each member, allowing us to track our physical progress effectively over time.\n\nThank you for considering my suggestions. I am confident these changes will greatly enhance our club experience.\n\nYours sincerely,\nBehruz",
+        "vocab": [
+          { "en": "Professional guidance", "uz": "Professional yo'l-yo'riq/ko'rsatma" },
+          { "en": "Cardiovascular fitness", "uz": "Yurak-qon tomir salomatligi" }
+        ]
+      },
+      "task2": {
+        "label": "Task 2 · Blog Post / Essay",
+        "targetWords": "180–200 words",
+        "minWords": 170,
+        "maxWords": 240,
+        "prompt": "You are participating in an online discussion for language learners. The question is: \"What problems can stress cause, and how can it be solved?\" Post your response, giving reasons and examples. Write 180–200 words.",
+        "sample": "Modern life is characterized by rapid pace and endless responsibilities, making stress an increasingly prevalent issue worldwide. Prolonged psychological tension can lead to severe physical and emotional consequences, but effective strategies exist to mitigate these harmful effects.\n\nFirstly, chronic stress severely impacts physical health. It is a major contributing factor to cardiovascular problems, high blood pressure, and a weakened immune system, leaving individuals vulnerable to frequent illnesses. Mentally, excessive tension often triggers anxiety disorders, depression, and severe sleep disturbances like insomnia. Furthermore, high stress levels reduce concentration and productivity at work or school, creating a vicious cycle of frustration and poor performance.\n\nTo tackle this growing problem, individuals must adopt healthy coping mechanisms. Incorporating regular physical exercise, such as daily walking, running, or yoga, significantly reduces stress hormones like cortisol. Additionally, practicing mindfulness techniques and maintaining a proper work-life balance are vital. Governments and workplaces should also prioritize mental health awareness by offering counseling services and promoting manageable working hours.\n\nIn conclusion, while stress poses serious threats to physical and mental well-being, it can be successfully managed through lifestyle adjustments and professional support systems. Prioritizing mental health is essential for leading a fulfilling life.",
+        "vocab": [
+          { "en": "Prolonged psychological tension", "uz": "Uzoq davom etadigan ruhiy zo'riqish" },
+          { "en": "Weakened immune system", "uz": "Kuchsizlangan immunitet tizimi" },
+          { "en": "Coping mechanisms", "uz": "Stressni yengish mexanizmlari" },
+          { "en": "Mindfulness techniques", "uz": "Xotirjamlik / diqqatni jamlash mashqlari" },
+          { "en": "Work-life balance", "uz": "Ish va hayot balansi" }
+        ]
+      }
+    },
+    {
+      "id": "wr-3",
+      "number": 3,
+      "title": "Writing Test #3 — School Canteen & Uniforms",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 60,
+      "context": "You are a parent whose child studies at a local school. You received an email from the school principal:",
+      "receivedEmail": {
+        "from": "School Principal",
+        "salutation": "Dear Parent,",
+        "body": "We are planning to improve our school canteen soon. What food and drinks should be added to the menu? What changes should be made during the renovation? When would be the best time to do this work?",
+        "closing": "Best wishes,\nSchool Principal"
+      },
+      "task1_1": {
+        "label": "Task 1.1 · Short Informal Email",
+        "targetWords": "about 50 words",
+        "minWords": 40,
+        "maxWords": 75,
+        "prompt": "Write a short email to another parent. Say what food and drinks you want in the menu, what to change during the renovation, and when it should be done. Write about 50 words.",
+        "sample": "Hi Sarah,\n\nHave you read the principal's email about the canteen? I really hope they add fresh fruits and fruit juices to the menu. During the renovation, they should definitely fix the seating area to make it bigger. Doing the work over the summer break would be perfect!\n\nCatch you later,\nBehruz",
+        "vocab": [
+          { "en": "Fresh fruits", "uz": "Yangi mevalar" },
+          { "en": "Renovation", "uz": "Ta'mirlash ishlari" },
+          { "en": "Seating area", "uz": "O'tirish joyi" },
+          { "en": "Summer break", "uz": "Yozgi ta'til" },
+          { "en": "Perfect timing", "uz": "Ayni muddao / mukammal vaqt" }
+        ]
+      },
+      "task1_2": {
+        "label": "Task 1.2 · Formal Email to Principal",
+        "targetWords": "120–150 words",
+        "minWords": 110,
+        "maxWords": 170,
+        "prompt": "Write an email to the school principal. Give your ideas about new food and drinks, what to improve, and when to do the renovation. Write 120–150 words.",
+        "sample": "Dear School Principal,\n\nI am writing in response to your email seeking suggestions regarding the renovation and menu improvements for the school canteen.\n\nFirstly, I recommend introducing more nutritious food and drink options, such as fresh salads, fruit smoothies, and baked meals, while reducing processed snacks. This change would support the students' health and concentration throughout the school day. Secondly, during the renovation, expanding the seating area and improving the ventilation system would create a much cleaner and more comfortable environment for everyone.\n\nRegarding the timeline, I strongly believe the summer vacation would be the best period to carry out these works. Performing renovations while school is out will prevent any disruption to regular classes and ensure maximum safety for students.\n\nThank you for your commitment to improving our school facilities.\n\nYours sincerely,\nBehruz",
+        "vocab": [
+          { "en": "Nutritious food", "uz": "To'yimli / foydali taom" },
+          { "en": "Processed snacks", "uz": "Qayta ishlangan zararli yeguliklar" }
+        ]
+      },
+      "task2": {
+        "label": "Task 2 · Blog Post / Essay",
+        "targetWords": "180–200 words",
+        "minWords": 170,
+        "maxWords": 240,
+        "prompt": "You are participating in an online discussion for language learners. The question is: \"Should school students wear uniforms?\" Post your response, giving reasons and examples. Write 180–200 words.",
+        "sample": "The question of whether school students should wear uniforms has been a subject of intense debate among educators, parents, and students for decades. While some argue that uniforms limit personal expression, I firmly believe that mandatory school uniforms offer far greater educational and social benefits.\n\nFirstly, uniforms foster a sense of equality among students. When everyone dresses identically, socioeconomic differences become far less visible, which significantly reduces peer pressure and bullying based on fashion choices or expensive clothing brands. Every student, regardless of their family background, feels integrated into the school community.\n\nSecondly, dress codes enhance discipline and academic focus. Wearing a uniform prepares students mentally for a learning environment, creating a clear distinction between leisure time and school hours. Moreover, school uniforms promote safety by making it easy for staff to identify strangers on school grounds.\n\nOn the other hand, critics argue that uniforms suppress individuality. However, students can still express their creativity through extracurricular activities, arts, and personal hobbies rather than through their clothing choices.\n\nIn conclusion, mandatory school uniforms create a disciplined, safe, and equal learning environment. Therefore, I strongly support the implementation of school uniform policies in educational institutions.",
+        "vocab": [
+          { "en": "Mandatory uniforms", "uz": "Majburiy formalar" },
+          { "en": "Foster equality", "uz": "Tenglikni rag'batlantirmoq" },
+          { "en": "Socioeconomic differences", "uz": "Ijtimoiy-iqtisodiy tafovutlar" },
+          { "en": "Academic focus", "uz": "O'qishga / akademik e'tibor" },
+          { "en": "Suppress individuality", "uz": "Individuallikni bo'g'moq" }
+        ]
+      }
+    },
+    {
+      "id": "wr-4",
+      "number": 4,
+      "title": "Writing Test #4 — Fitness Club & Shopping",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 60,
+      "context": "You are a member of a fitness club. You received an email from the club manager:",
+      "receivedEmail": {
+        "from": "The Manager",
+        "salutation": "Dear Member,",
+        "body": "We are planning to improve our services and would love to hear your suggestions. What do you feel about our club? What should we improve? What events could we organize for our members?\n\nYour suggestions will help us organize a better service for everyone.",
+        "closing": "Best wishes,\nThe Manager"
+      },
+      "task1_1": {
+        "label": "Task 1.1 · Short Informal Email",
+        "targetWords": "about 50 words",
+        "minWords": 40,
+        "maxWords": 75,
+        "prompt": "Write a short email to a friend who is also a member of the fitness club. Share your feelings about the club and ask what they think about the manager's proposal. Write about 50 words.",
+        "sample": "Hey Mark,\n\nDid you see the email from our gym manager asking for feedback? I think the club is pretty cool, but the cardio machines are always crowded. I'm thinking of asking for more treadmills and maybe some fun monthly fitness challenges. What do you think about his proposal?\n\nCheers,\nBehruz",
+        "vocab": [
+          { "en": "Cardio machines", "uz": "Kardio trenajyorlar" },
+          { "en": "Always crowded", "uz": "Har doim gavjum" },
+          { "en": "Treadmills", "uz": "Yugurish yo'lakchalari" },
+          { "en": "Fitness challenges", "uz": "Fitnes musobaqalari / chaqiriqlari" },
+          { "en": "Proposal", "uz": "Taklif" }
+        ]
+      },
+      "task1_2": {
+        "label": "Task 1.2 · Formal Email to Manager",
+        "targetWords": "120–150 words",
+        "minWords": 110,
+        "maxWords": 170,
+        "prompt": "Write an email to the fitness club manager. Tell about your feelings and what you think the manager should do. Write 120–150 words.",
+        "sample": "Dear Fitness Club Manager,\n\nI am writing to share my thoughts regarding the current services at our fitness club and to offer a few suggestions for future improvements.\n\nOverall, I am very satisfied with the cleanliness of the facilities and the helpfulness of the trainers. However, I believe we could upgrade our workout equipment, particularly by adding more modern treadmill units, as the cardio section becomes overcrowded during peak hours.\n\nFurthermore, to enhance community engagement, I recommend organizing monthly fitness competitions or wellness workshops on nutrition. These events would motivate members and foster a friendly environment. Additionally, extending the weekend operating hours would make the club significantly more convenient for working professionals.\n\nThank you for taking the time to consider my feedback. I look forward to seeing positive changes in our club.\n\nYours sincerely,\nBehruz",
+        "vocab": [
+          { "en": "Upgrade equipment", "uz": "Jihozlarni yangilamoq" },
+          { "en": "Overcrowded during peak hours", "uz": "Tig'iz vaqtlarda juda gavjum" }
+        ]
+      },
+      "task2": {
+        "label": "Task 2 · Blog Post / Essay",
+        "targetWords": "180–200 words",
+        "minWords": 170,
+        "maxWords": 240,
+        "prompt": "You are participating in an online discussion for language learners. The question is: \"Is it better to shop online or in physical stores?\" Post your response, giving reasons and examples. Write 180–200 words (min. 180 words).",
+        "sample": "The rise of e-commerce has transformed consumer habits globally, sparking an ongoing debate about whether online shopping is superior to traditional brick-and-mortar retail stores. In my opinion, while online shopping offers unmatched convenience, physical stores still hold distinct advantages that make them irreplaceable.\n\nOn the one hand, shopping online provides unprecedented convenience and variety. Consumers can browse thousands of products from the comfort of their homes, compare prices instantly across multiple platforms, and have items delivered directly to their doorstep. This saves valuable time and eliminates the stress of commuting or waiting in long checkout lines.\n\nOn the other hand, physical stores offer a crucial tactile experience that digital platforms cannot replicate. Customers can try on clothing, inspect product quality, and receive immediate assistance from store staff. Furthermore, buying items in person eliminates shipping delays, return hassles, and the risk of online security scams or purchasing counterfeit goods.\n\nIn conclusion, both shopping methods offer unique benefits depending on consumer needs. While online platforms excel in convenience and price comparison, physical retail stores remain superior for immediate gratification and hands-on shopping experiences. Therefore, a combination of both is ideal.",
+        "vocab": [
+          { "en": "Brick-and-mortar retail", "uz": "An'anaviy (jismoniy) do'konlar" },
+          { "en": "Unprecedented convenience", "uz": "Misolsiz qulaylik" },
+          { "en": "Tactile experience", "uz": "Ushlab ko'rish tajribasi" },
+          { "en": "Immediate gratification", "uz": "Zudlik bilan qanoat hosil qilish" },
+          { "en": "Counterfeit goods", "uz": "Soxta / qalbakilashgan mahsulotlar" }
+        ]
+      }
+    },
+    {
+      "id": "wr-5",
+      "number": 5,
+      "title": "Writing Test #5 — School Trip & Social Media",
+      "source": "Halikulov Multilevel",
+      "difficulty": 4,
+      "durationMin": 60,
+      "context": "You are studying at a high school. You received an email from your school trip organizer:",
+      "receivedEmail": {
+        "from": "The School Trip Organizer",
+        "salutation": "Dear Student,",
+        "body": "We are planning to organize a school trip next month, and we would love to hear your ideas. Could you suggest where we should go? (for example: camping, mountains, seaside, museum, amusement park). Please also tell us what activities you would like to do there and what problems we should avoid.\n\nYour feedback will help us plan an enjoyable trip for everyone.",
+        "closing": "The School Trip Organizer"
+      },
+      "task1_1": {
+        "label": "Task 1.1 · Short Informal Email",
+        "targetWords": "about 50 words",
+        "minWords": 40,
+        "maxWords": 75,
+        "prompt": "Write a letter to your friend who is also going on the trip. Share your excitement about the school trip and discuss what place and activities you would like to choose. Should it last one day or two days? Write about 50 words.",
+        "sample": "Hi Tom,\n\nI'm super excited about our upcoming school trip! I really want to go mountain camping because hiking would be so much fun. I definitely think an overnight two-day trip would be way better than just one day. We could set up camp and sit around a campfire at night!\n\nBest,\nBehruz",
+        "vocab": [
+          { "en": "Upcoming trip", "uz": "Kutilayotgan sayohat" },
+          { "en": "Mountain camping", "uz": "Tog'da lager qurish" },
+          { "en": "Hiking", "uz": "Tog'da piyoda yurish" },
+          { "en": "Overnight trip", "uz": "Tungi tunashli sayohat" },
+          { "en": "Campfire", "uz": "Gulxan" }
+        ]
+      },
+      "task1_2": {
+        "label": "Task 1.2 · Formal Email to Teacher/Organizer",
+        "targetWords": "120–150 words",
+        "minWords": 110,
+        "maxWords": 170,
+        "prompt": "Write a letter to the teacher. Explain how you feel about the trip, suggest where the trip should go and why, and mention what activities should be included or what problems should be avoided. Write 120–150 words.",
+        "sample": "Dear School Trip Organizer,\n\nI am writing to share my enthusiasm and ideas regarding our upcoming high school excursion scheduled for next month.\n\nI strongly recommend organizing a mountain camping trip. Nature outings offer students a fantastic opportunity to relax after intense study sessions while engaging in healthy physical activities like hiking and team sports. I suggest including group games and survival skills workshops in the itinerary to make the experience more educational.\n\nTo ensure the trip runs smoothly, we should avoid overcrowded tourist spots and ensure proper transportation arrangements to prevent scheduling delays. Furthermore, I believe a two-day trip with an overnight stay would be far more beneficial than a single day, as it gives students enough time to rest and bond.\n\nThank you for considering my suggestions, and I look forward to a memorable trip.\n\nYours sincerely,\nBehruz",
+        "vocab": [
+          { "en": "High school excursion", "uz": "Yuqori sinf ekskursiyasi" },
+          { "en": "Intense study sessions", "uz": "Qizg'in dars jarayonlari" }
+        ]
+      },
+      "task2": {
+        "label": "Task 2 · Blog Post / Essay",
+        "targetWords": "180–200 words",
+        "minWords": 170,
+        "maxWords": 240,
+        "prompt": "You are participating in an online discussion for language learners. The question is: \"Some people believe social media has a positive influence on young people, while others argue it does more harm than good. What is your opinion?\" Post your response, giving reasons and examples. Write 180–200 words.",
+        "sample": "Social media platforms have become an integral part of daily life for the younger generation, generating fierce debate regarding their overall influence. While some critics argue that social networks cause significant harm, I firmly believe that their positive impacts on communication and learning outweigh the drawbacks.\n\nOn the positive side, social media connects young people globally, allowing them to maintain friendships and collaborate on educational projects effortlessly. Platforms like YouTube and Instagram serve as valuable educational tools where youth can access informative content, learn new skills, and explore diverse cultures. Furthermore, these channels empower young individuals to raise awareness about global social issues and express their creativity freely.\n\nConversely, excessive social media usage poses real risks, including screen addiction, reduced face-to-face interaction, and exposure to cyberbullying. Unrealistic lifestyle standards displayed online can also harm adolescents' self-esteem and mental health. However, these negative consequences stem primarily from misuse rather than the platforms themselves.\n\nIn conclusion, social media is a powerful tool that brings enormous educational and social benefits when used responsibly. With proper digital literacy and parental guidance, young people can maximize its advantages while avoiding potential harms.",
+        "vocab": [
+          { "en": "Integral part", "uz": "Ajralmas qism" },
+          { "en": "Collaborate effortlessly", "uz": "Qiyinchiliksiz hamkorlik qilmoq" },
+          { "en": "Screen addiction", "uz": "Ekranga qaramlik" },
+          { "en": "Exposure to cyberbullying", "uz": "Kiber-bezorilikka duchor bo'lish" },
+          { "en": "Digital literacy", "uz": "Raqamli savodxonlik" }
+        ]
+      }
+    },
+    {
+      "id": "wr-6",
+      "number": 6,
+      "title": "Writing Test #6 — Volunteering Club & Technology",
+      "source": "Halikulov Multilevel",
+      "difficulty": 5,
+      "durationMin": 60,
+      "context": "You are a member of a youth volunteering club. You received an email from the club coordinator:",
+      "receivedEmail": {
+        "from": "Volunteering Club Coordinator",
+        "salutation": "Dear Member,",
+        "body": "We are planning our next volunteering project and would like to hear your ideas. What kind of volunteering activity do you think would be most helpful for the community? Who should take part in it and why? How can we encourage more young people to join the club? Your suggestions will help us organize a meaningful and successful project.",
+        "closing": "Best regards,\nVolunteering Club Coordinator"
+      },
+      "task1_1": {
+        "label": "Task 1.1 · Short Informal Email",
+        "targetWords": "about 50 words",
+        "minWords": 40,
+        "maxWords": 75,
+        "prompt": "Write a short email to your friend who is also in the club. Say what type of volunteering you'd like to do and why you think it's important. Write about 50 words.",
+        "sample": "Hi Maya,\n\nHave you thought about the coordinator's email regarding our new volunteering project? I really want us to organize a local park cleanup drive. Environmental care is super important right now, and it would make our city much cleaner and greener. Let's talk more about it tomorrow!\n\nBest,\nBehruz",
+        "vocab": [
+          { "en": "Volunteering project", "uz": "Ko'ngillilar loyihasi" },
+          { "en": "Cleanup drive", "uz": "Tozalik aksiyasi" },
+          { "en": "Environmental care", "uz": "Atrof-muhit g'amxo'rligi" },
+          { "en": "Cleaner and greener", "uz": "Tozaroq va yashilroq" },
+          { "en": "Talk more about it", "uz": "Batafsil gaplashib olmoq" }
+        ]
+      },
+      "task1_2": {
+        "label": "Task 1.2 · Formal Email to Coordinator",
+        "targetWords": "120–150 words",
+        "minWords": 110,
+        "maxWords": 170,
+        "prompt": "Write an email to the club coordinator. Share your opinion about what kind of volunteering project would be the most useful. Explain who should join, how it can help the community, and suggest ways to encourage participation. Write 120–150 words.",
+        "sample": "Dear Volunteering Club Coordinator,\n\nI am writing to present my ideas for our club's next community project, as requested in your recent email.\n\nIn my view, organizing a tree-planting and environmental cleanup campaign in our local park would be the most beneficial activity. Environmental issues affect everyone, and improving public spaces directly enhances community welfare. This project should involve students, local residents, and youth volunteers to foster a strong sense of civic responsibility.\n\nTo encourage greater participation among young people, I suggest utilizing social media campaigns featuring engaging video content. Furthermore, collaborating with local schools and providing official certificates of appreciation would motivate more teenagers to join our cause.\n\nThank you for your leadership, and I hope my suggestions prove useful in planning a successful project.\n\nYours sincerely,\nBehruz",
+        "vocab": [
+          { "en": "Tree-planting campaign", "uz": "Daraxt ekish aksiyasi" },
+          { "en": "Community welfare", "uz": "Jamiyat farovonligi" },
+          { "en": "Civic responsibility", "uz": "Fuqarolik mas'uliyati" }
+        ]
+      },
+      "task2": {
+        "label": "Task 2 · Blog Post / Essay",
+        "targetWords": "180–200 words",
+        "minWords": 170,
+        "maxWords": 240,
+        "prompt": "You are participating in an online discussion for language learners. The question is: \"Some people believe modern technology makes us more connected than ever, while others argue that it is isolating us. What is your opinion?\" Post your response, giving reasons and examples. Write 180–200 words.",
+        "sample": "The rapid advancement of technology has fundamentally reshaped human communication, leading to an intense debate about whether digital devices connect or isolate us. In my opinion, although technology enables instant global communication, it often diminishes genuine human connection, leading to social isolation.\n\nOn the one hand, modern technology facilitates unprecedented connectivity. Through smartphones and social media, people can instantly communicate with friends, family, and colleagues anywhere in the world. This is particularly advantageous for distant relationships and international business collaborations. Furthermore, online communities allow individuals with niche interests to find like-minded peers easily.\n\nOn the other hand, heavy reliance on digital communication harms real-world relationships. People frequently choose messaging over face-to-face conversations, resulting in superficial interactions lacking emotional depth. Spending excessive time on screens leads to reduced social skills and feelings of loneliness, as digital interactions cannot replace human empathy and physical presence.\n\nIn conclusion, while modern technology bridges geographical distances, it simultaneously risks isolating individuals in real life. To maintain healthy relationships, society must strike a balance between digital connectivity and meaningful personal interactions.",
+        "vocab": [
+          { "en": "Fundamentally reshaped", "uz": "Tubdan o'zgartirdi" },
+          { "en": "Genuine human connection", "uz": "Haqiqiy insoniy munosabat" },
+          { "en": "Unprecedented connectivity", "uz": "Misolsiz aloqa imkoniyati" },
+          { "en": "Superficial interactions", "uz": "Yuzaki muloqotlar" },
+          { "en": "Bridge geographical distances", "uz": "Geografik masofalarni qisqartirmoq" }
+        ]
+      }
+    },
+    {
+      "id": "wr-7",
+      "number": 7,
+      "title": "Writing Test #7 — Music Club & Phones in Schools",
+      "source": "Halikulov Multilevel",
+      "difficulty": 5,
+      "durationMin": 60,
+      "context": "You received an email from the Music Club Coordinator:",
+      "receivedEmail": {
+        "from": "Music Club Coordinator",
+        "salutation": "Dear Member,",
+        "body": "We are planning to introduce a new activity for our Music Club next month, and we would love to hear your suggestions. What kind of musical activity do you think would be enjoyable for most members? Should the activity focus on learning, performing, or simply enjoying music together? Would you like to take part in it? If yes, how?\n\nYour ideas will help us plan a fun and meaningful experience for everyone.",
+        "closing": "Best regards,\nMusic Club Coordinator"
+      },
+      "task1_1": {
+        "label": "Task 1.1 · Short Informal Email",
+        "targetWords": "about 50 words",
+        "minWords": 40,
+        "maxWords": 75,
+        "prompt": "Write a short email to your friend who is also in the club. Say what musical activity you want the club to try and whether you want to join it. Write about 50 words.",
+        "sample": "Hi Liam,\n\nDid you see the Music Club's email about new activities? I'm hoping they set up weekly acoustic guitar jam sessions! I'd love to join as a rhythm guitarist and perform together. It would be a great way to relax and play music with everyone after classes.\n\nBest,\nBehruz",
+        "vocab": [
+          { "en": "Acoustic guitar", "uz": "Akustik gitara" },
+          { "en": "Jam sessions", "uz": "Musiqiy ijro mashg'uloti" },
+          { "en": "Rhythm guitarist", "uz": "Ritm gitarachi" },
+          { "en": "Perform together", "uz": "Birgalikda ijro etmoq" },
+          { "en": "Relax after classes", "uz": "Darslardan so'ng hordiq chiqarmoq" }
+        ]
+      },
+      "task1_2": {
+        "label": "Task 1.2 · Formal Email to Coordinator",
+        "targetWords": "120–150 words",
+        "minWords": 110,
+        "maxWords": 170,
+        "prompt": "Write an email to the club coordinator. Give your opinion about the type of musical activity the club should offer. Say whether it should be focused on learning, performing, or enjoying music, and explain why. Mention if you would like to participate and how. Write 120–150 words.",
+        "sample": "Dear Music Club Coordinator,\n\nI am writing in response to your email seeking suggestions for our club's new upcoming activity.\n\nI strongly believe our new activity should focus primarily on enjoying music together through collaborative live jam sessions and mini-concerts. While structured learning and formal training are valuable, creating an enjoyable, low-pressure environment where members can play instruments together will attract broader participation and build strong social bonds.\n\nI would definitely love to participate actively by playing the acoustic guitar and helping organize stage equipment for our sessions. To make the activity engaging, we could feature different music genres each week, allowing members to explore diverse styles.\n\nThank you for your dedication to enhancing our club's activities. I look forward to participating in the upcoming events.\n\nYours sincerely,\nBehruz",
+        "vocab": [
+          { "en": "Collaborative live jam sessions", "uz": "Birgalikdagi jonli ijro" },
+          { "en": "Low-pressure environment", "uz": "Erkin / bosimsiz muhit" },
+          { "en": "Broader participation", "uz": "Kengroq ishtirok" }
+        ]
+      },
+      "task2": {
+        "label": "Task 2 · Blog Post / Essay",
+        "targetWords": "180–200 words",
+        "minWords": 170,
+        "maxWords": 240,
+        "prompt": "You are participating in an online discussion for language learners. The question is: \"Some people believe that mobile phone use during lessons should be banned in schools. What is your opinion?\" Post your response, giving reasons and examples. Write 180–200 words.",
+        "sample": "The ubiquity of smartphones in modern society has raised significant debate regarding their presence in educational environments, with many advocating for a complete ban during school lessons. In my opinion, prohibiting mobile phone usage during instructional time is necessary to ensure an effective learning environment.\n\nPrincipally, smartphones serve as a major cognitive distraction in classrooms. Social media notifications, text messages, and mobile games constantly divert students' attention away from teacher explanations and class discussions. This lack of focus severely impairs academic performance and information retention. Furthermore, unregulated phone use facilitates cheating during examinations, compromising academic integrity.\n\nAdditionally, restricting mobile phones encourages healthy face-to-face social interaction. During breaks and group tasks, students are more likely to communicate with classmates directly rather than staring at screens, which builds essential social skills and teamwork.\n\nHowever, teachers can occasionally allow smartphones for specific educational activities, such as online research or interactive quizzes. Nevertheless, personal phone use should remain strictly prohibited during regular instruction hours.\n\nIn conclusion, banning mobile phones during lessons minimizes classroom distractions and promotes academic success. Therefore, implementing clear phone bans in schools is a highly beneficial educational policy.",
+        "vocab": [
+          { "en": "Ubiquity of smartphones", "uz": "Smartfonlarning har joyda mavjudligi" },
+          { "en": "Cognitive distraction", "uz": "Aqliy / diqqatni chalg'ituvchi omil" },
+          { "en": "Academic integrity", "uz": "Akademik halollik" },
+          { "en": "Face-to-face interaction", "uz": "Yuzma-yuz muloqot" },
+          { "en": "Strictly prohibited", "uz": "Qat'iyan man etilgan" }
+        ]
+      }
+    },
+    {
+      "id": "wr-8",
+      "number": 8,
+      "title": "Writing Test #8 — Book Club & AI in Education (Extra)",
+      "source": "NF CEFR",
+      "difficulty": 4,
+      "durationMin": 60,
+      "context": "You are a member of a university Reading & Book Club. You received an email from the club president:",
+      "receivedEmail": {
+        "from": "Book Club President",
+        "salutation": "Dear Member,",
+        "body": "We want to refresh our monthly book club meetings next semester. Should we read fiction, self-improvement, or biographies? How often should we meet, and what extra activities (like author talks or film nights) should we add?",
+        "closing": "Warm regards,\nBook Club President"
+      },
+      "task1_1": {
+        "label": "Task 1.1 · Short Informal Email",
+        "targetWords": "about 50 words",
+        "minWords": 40,
+        "maxWords": 75,
+        "prompt": "Write a short email to a friend in the Book Club. Mention which genre you prefer, how often you want to meet, and one fun extra activity.",
+        "sample": "Hey Nodira,\n\nDid you see the Book Club email? I'd love for us to read modern fiction and biographies! Meeting twice a month sounds ideal so we actually have time to finish the chapters. Adding a book-to-film movie night once a month would be awesome too!\n\nSee you,\nBehruz",
+        "vocab": [
+          { "en": "Modern fiction", "uz": "Zamonaviy badiiy adabiyot" },
+          { "en": "Twice a month", "uz": "Oyiga ikki marta" },
+          { "en": "Book-to-film adaptation", "uz": "Kitob asosidagi film" }
+        ]
+      },
+      "task1_2": {
+        "label": "Task 1.2 · Formal Email to President",
+        "targetWords": "120–150 words",
+        "minWords": 110,
+        "maxWords": 170,
+        "prompt": "Write a formal email to the Book Club President giving your recommendations on genres, meeting frequency, and extra activities.",
+        "sample": "Dear Book Club President,\n\nThank you for inviting members to share ideas for improving our upcoming semester's meetings.\n\nIn my opinion, rotating between contemporary fiction and inspiring biographies would keep our discussions engaging and appeal to diverse readers. Regarding the schedule, holding meetings twice a month—every second Thursday—would give members sufficient time to read thoughtfully without feeling rushed by academic deadlines.\n\nTo make the club more interactive, I recommend organizing monthly film screenings based on the books we read, followed by comparative discussions. Inviting local authors or literature professors as guest speakers once per term would also add tremendous value.\n\nThank you for your continuous efforts to enrich our reading community.\n\nYours sincerely,\nBehruz",
+        "vocab": [
+          { "en": "Contemporary fiction", "uz": "Zamonaviy nasr" },
+          { "en": "Sufficient time", "uz": "Yetarli vaqt" },
+          { "en": "Comparative discussions", "uz": "Qiyosiy muhokamalar" }
+        ]
+      },
+      "task2": {
+        "label": "Task 2 · Blog Post / Essay",
+        "targetWords": "180–200 words",
+        "minWords": 170,
+        "maxWords": 240,
+        "prompt": "You are participating in an online discussion for language learners. The question is: \"Should students be allowed to use AI tools for school assignments?\" Post your response, giving reasons and examples. Write 180–200 words.",
+        "sample": "Artificial intelligence has rapidly entered classrooms worldwide, sparking debate over whether students should use AI tools for academic assignments. While unrestricted use poses risks to genuine learning, I believe guided integration of AI in education offers substantial benefits.\n\nOn the one hand, banning AI completely is both impractical and counterproductive. When used responsibly as a study assistant, AI can explain complex concepts, generate practice quizzes, and provide instant feedback on grammar and structure. This personalized support empowers independent learners and prepares students for an AI-driven job market.\n\nOn the other hand, relying on AI to write entire essays undermines critical thinking and fosters academic dishonesty. Students who copy AI-generated responses fail to develop analytical writing skills and problem-solving resilience.\n\nTherefore, schools should establish clear ethical guidelines rather than imposing total bans. Educators can encourage brainstorming and proofreading with AI while requiring original drafts and oral defenses in class. Ultimately, AI should serve as a learning companion rather than a substitute for human effort.",
+        "vocab": [
+          { "en": "Guided integration", "uz": "Yo'naltirilgan integratsiya" },
+          { "en": "Counterproductive", "uz": "Aks ta'sir ko'rsatuvchi" },
+          { "en": "Academic dishonesty", "uz": "Akademik halolsizlik" },
+          { "en": "Learning companion", "uz": "O'quv hamrohi" }
+        ]
+      }
+    }
+  ]
+}
