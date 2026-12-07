@@ -399,6 +399,11 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
             if not safe.startswith(os.path.normpath(config.MEDIA_DIR)):
                 self._send_json(403, {"error": "Forbidden"})
                 return
+            # Listening mp3 fayllari repoda media/audio/ da yoki loyiha ildizida turishi mumkin
+            if rel.startswith("audio/") and rel.endswith(".mp3") and not os.path.isfile(safe):
+                alt = os.path.join(config.BASE_DIR, os.path.basename(rel))
+                if os.path.isfile(alt):
+                    safe = alt
             self._serve_file_with_range(safe)
             return
 
