@@ -6,6 +6,17 @@ import datetime
 from config import DATA_DIR, BASIC_FULL_MOCK_LIMIT, PREMIUM_PRICE_UZS
 
 DB_PATH = os.path.join(DATA_DIR, "nf_sever.db")
+PREMIUM_DAYS = 30
+ON_CHANGE = None   # backup.start() shu yerga zaxira funksiyasini qo'yadi
+
+
+def _changed():
+    if ON_CHANGE:
+        try:
+            ON_CHANGE()
+        except Exception:
+            pass
+SESSION_DAYS = 365
 
 
 def get_conn():
@@ -97,6 +108,15 @@ def init_db():
         PRIMARY KEY (user_id, date_str)
     );
     """)
+    # --- migration: premium muddati (premium_until) ---
+    cols = [r[1] for r in cur.execute("PRAGMA table_info(users)").fetchall()]
+    if "premium_until" not in cols:
+        cur.execute("ALTER TABLE users ADD COLUMN premium_until TEXT DEFAULT ''")
+    future = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=PREMIUM_DAYS)).isoformat()
+    cur.execute(
+        "UPDATE users SET premium_until = ? WHERE plan = 'premium' AND (premium_until IS NULL OR premium_until = '')",
+        (future,),
+    )
     conn.commit()
     conn.close()
 
@@ -107,6 +127,20 @@ def _now():
 
 def _today():
     return datetime.date.today().isoformat()
+
+
+def expire_premium(conn=None):
+    """Muddati tugagan Premium foydalanuvchilarni Basic'ga qaytaradi."""
+    own = conn is None
+    if own:
+        conn = get_conn()
+    conn.execute(
+        "UPDATE users SET plan = 'basic' WHERE plan = 'premium' AND premium_until != '' AND premium_until < ?",
+        (_now(),),
+    )
+    conn.commit()
+    if own:
+        conn.close()
 
 
 def upsert_google_user(google_sub: str, email: str, name: str, avatar: str = ""):
@@ -138,6 +172,7 @@ def upsert_google_user(google_sub: str, email: str, name: str, avatar: str = "")
             (user_id, google_sub, email, name, avatar, today, now),
         )
     conn.commit()
+    _changed()
     cur.execute("SELECT * FROM users WHERE id = ?", (user_id,))
     user = dict(cur.fetchone())
     conn.close()
@@ -147,7 +182,7 @@ def upsert_google_user(google_sub: str, email: str, name: str, avatar: str = "")
 def create_session(user_id: str) -> str:
     token = uuid.uuid4().hex + uuid.uuid4().hex
     now = datetime.datetime.now(datetime.timezone.utc)
-    expires = (now + datetime.timedelta(days=30)).isoformat()
+    expires = (now + datetime.timedelta(days=SESSION_DAYS)).isoformat()
     conn = get_conn()
     conn.execute(
         "INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
@@ -155,6 +190,7 @@ def create_session(user_id: str) -> str:
     )
     conn.commit()
     conn.close()
+    _changed()
     return token
 
 
@@ -162,6 +198,7 @@ def get_user_by_token(token: str):
     if not token:
         return None
     conn = get_conn()
+    expire_premium(conn)
     cur = conn.cursor()
     cur.execute(
         """
@@ -212,6 +249,7 @@ def enrich_user(user: dict) -> dict:
         "avatar": user["avatar"],
         "plan": user["plan"],
         "isPremium": is_premium,
+        "premiumUntil": (user.get("premium_until") or "") if is_premium else "",
         "fullMocksUsed": used,
         "basicLimit": BASIC_FULL_MOCK_LIMIT,
         "remainingMocks": remaining,
@@ -226,6 +264,7 @@ def enrich_user(user: dict) -> dict:
 
 def can_start_full_mock(user_id: str) -> tuple[bool, dict]:
     conn = get_conn()
+    expire_premium(conn)
     row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     conn.close()
     if not row:
@@ -363,6 +402,7 @@ def create_payment(user_id: str, method: str, sender_card_last4: str, receipt_no
     conn.commit()
     row = conn.execute("SELECT * FROM payments WHERE id = ?", (pay_id,)).fetchone()
     conn.close()
+    _changed()
     return dict(row)
 
 
@@ -409,8 +449,19 @@ def approve_payment(payment_id: str):
     if not row:
         conn.close()
         return None
-    cur.execute("UPDATE payments SET status = 'approved', reviewed_at = ? WHERE id = ?", (now, payment_id))
-    cur.execute("UPDATE users SET plan = 'premium' WHERE id = ?", (row["user_id"],))
+    if row["status"] != "approved":
+        cur.execute("UPDATE payments SET status = 'approved', reviewed_at = ? WHERE id = ?", (now, payment_id))
+        urow = cur.execute("SELECT plan, premium_until FROM users WHERE id = ?", (row["user_id"],)).fetchone()
+        base = datetime.datetime.now(datetime.timezone.utc)
+        if urow and urow["plan"] == "premium" and urow["premium_until"]:
+            try:
+                cur_until = datetime.datetime.fromisoformat(urow["premium_until"])
+                if cur_until > base:
+                    base = cur_until  # amaldagi muddatga qo'shiladi
+            except Exception:
+                pass
+        until = (base + datetime.timedelta(days=PREMIUM_DAYS)).isoformat()
+        cur.execute("UPDATE users SET plan = 'premium', premium_until = ? WHERE id = ?", (until, row["user_id"]))
     conn.commit()
     updated = cur.execute(
         """
@@ -421,6 +472,7 @@ def approve_payment(payment_id: str):
         (payment_id,),
     ).fetchone()
     conn.close()
+    _changed()
     return dict(updated) if updated else None
 
 
@@ -448,6 +500,7 @@ def reject_payment(payment_id: str):
 
 def get_stats():
     conn = get_conn()
+    expire_premium(conn)
     cur = conn.cursor()
     total_users = cur.execute("SELECT COUNT(*) FROM users").fetchone()[0]
     premium_users = cur.execute("SELECT COUNT(*) FROM users WHERE plan = 'premium'").fetchone()[0]

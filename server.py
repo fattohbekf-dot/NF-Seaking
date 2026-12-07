@@ -15,6 +15,7 @@ import config
 import db
 import ai_engine
 from telegram_bot import bot_worker
+import backup
 
 
 def load_all_exams():
@@ -814,7 +815,9 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
 
 
 def run_server():
+    backup.restore_if_missing()   # Render qayta ishga tushganda bazani Telegram zaxirasidan tiklaydi
     db.init_db()
+    backup.start()
     bot_worker.start()
     settings = config.get_settings()
     port = int(settings.get("PORT", "8080") or "8080")
