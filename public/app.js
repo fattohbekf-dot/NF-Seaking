@@ -216,36 +216,42 @@
         this.useLocalFallback = true;
         return this._localApi(url, opts);
       }
-      const headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
-      if (this.token) headers["Authorization"] = "Bearer " + this.token;
-      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const ms = url.startsWith("/api/recordings") || url.startsWith("/api/ai/") ? 45000 : 15000;
-      const tid = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
-      try {
-        const res = await fetch(url, Object.assign({}, opts, { headers, signal: ctrl ? ctrl.signal : undefined }));
-        if (tid) clearTimeout(tid);
-        const ctype = res.headers.get("content-type") || "";
-        // If static server (e.g. Live Server / Netlify) returns 404/405/HTML for /api/*, switch cleanly to local mode
-        if ((res.status === 404 || res.status === 405 || !ctype.includes("application/json")) && url.startsWith("/api/")) {
-          this.useLocalFallback = true;
-          return this._localApi(url, opts);
+      const method = String(opts.method || "GET").toUpperCase();
+      // Render bepul tarifida server uxlab qolishi mumkin (uyg'onishi ~50 soniya):
+      // GET so'rovlarni qayta urinib ko'ramiz, lokal rejimga O'TMAYMIZ.
+      const maxTry = method === "GET" ? 7 : 2;
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (let attempt = 1; ; attempt++) {
+        const headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+        if (this.token) headers["Authorization"] = "Bearer " + this.token;
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const ms = url.startsWith("/api/recordings") || url.startsWith("/api/ai/") ? 45000 : 20000;
+        const tid = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+        try {
+          const res = await fetch(url, Object.assign({}, opts, { headers, signal: ctrl ? ctrl.signal : undefined }));
+          if (tid) clearTimeout(tid);
+          const ctype = res.headers.get("content-type") || "";
+          // Server uyg'onayotganda Render 502/503/504 qaytaradi -> qayta urinamiz
+          if (res.status >= 502 && res.status <= 504 && attempt < maxTry) { await wait(4000); continue; }
+          // Faqat statik hosting (Netlify va h.k.) /api/* uchun JSON bo'lmagan javob bersa lokal rejim
+          if (url.startsWith("/api/") && res.status < 500 && !ctype.includes("application/json")) {
+            this.useLocalFallback = true;
+            return this._localApi(url, opts);
+          }
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const err = new Error(data.error || "So'rov xatosi");
+            err.status = res.status;
+            err.data = data;
+            throw err;
+          }
+          return data;
+        } catch (e) {
+          if (tid) clearTimeout(tid);
+          if (e && typeof e.status === "number") throw e;
+          if (attempt < maxTry) { await wait(3000); continue; }
+          throw e;
         }
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const err = new Error(data.error || "So'rov xatosi");
-          err.status = res.status;
-          err.data = data;
-          throw err;
-        }
-        return data;
-      } catch (e) {
-        if (tid) clearTimeout(tid);
-        if (e && typeof e.status === "number") throw e;
-        if (url.startsWith("/api/") && window.NF_BUNDLE_EXAMS) {
-          this.useLocalFallback = true;
-          return this._localApi(url, opts);
-        }
-        throw e;
       }
     },
 
@@ -321,8 +327,12 @@
             this.user = me.user;
             this.managePaymentPolling();
           } catch (e) {
-            this.token = "";
-            localStorage.removeItem("nf_token");
+            if (e && e.status === 401) {
+              this.token = "";
+              localStorage.removeItem("nf_token");
+            } else {
+              throw e; // tarmoq/server xatosi: akkauntdan chiqarib yubormaymiz
+            }
           }
         }
         // Auto-authenticate inside Telegram Mini App if opened from Bot "Открыть"
@@ -889,7 +899,7 @@
                 <span class="pill-badge freeze">❄️ Freeze</span>
                 <span class="pill-badge streak">🔥 ${u.streakDays} kun</span>
                 ${u.isPremium
-                  ? `<span class="pill-badge premium">💎 PREMIUM</span>`
+                  ? `<span class="pill-badge premium">💎 PREMIUM${u.premiumUntil ? " · " + new Date(u.premiumUntil).toLocaleDateString("uz-UZ") + " gacha" : ""}</span>`
                   : `<button class="pill-badge basic" id="hdr-upg-btn">Basic (${u.remainingMocks}/${u.basicLimit} Mock) · 💎 30,000</button>`}
               </div>
             </div>
