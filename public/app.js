@@ -457,10 +457,10 @@
 
               ${isPending ? `
                 <div class="pending-banner">
-                  <div style="font-weight:900;font-size:15px;margin-bottom:4px;">⏳ To'lovingiz amalga oshirildi va jarayonda!</div>
+                  <div style="font-weight:900;font-size:15px;margin-bottom:4px;">⏳ To'lovingiz ko'rib chiqilmoqda</div>
                   <p style="font-size:13px;line-height:1.5;">
                     To'lov ID: <strong>${esc(latest.id)}</strong> (${latest.amount_uzs.toLocaleString()} so'm · ${esc(latest.method.toUpperCase())}).<br/>
-                    Tasdiqlangandan so'ng Premium limiti avtomatik ochiladi.
+                    Tasdiqlangach avtomatik tarzda Premium tarifga o'tasiz.
                   </p>
                 </div>
               ` : ""}
@@ -900,15 +900,15 @@
                 <span class="pill-badge streak">🔥 ${u.streakDays} kun</span>
                 ${u.isPremium
                   ? `<span class="pill-badge premium">💎 PREMIUM${u.premiumUntil ? " · " + new Date(u.premiumUntil).toLocaleDateString("uz-UZ") + " gacha" : ""}</span>`
-                  : `<button class="pill-badge basic" id="hdr-upg-btn">Basic (${u.remainingMocks}/${u.basicLimit} Mock) · 💎 30,000</button>`}
+                  : `<button class="pill-badge basic" id="hdr-upg-btn">${pendingPay ? "⏳ To'lov ko'rib chiqilmoqda" : `Basic (${u.remainingMocks}/${u.basicLimit} Mock) · 💎 30,000`}</button>`}
               </div>
             </div>
 
             ${pendingPay ? `
               <div class="pending-banner" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
                 <div>
-                  <strong>⏳ To'lovingiz amalga oshirildi va jarayonda!</strong>
-                  <div style="font-size:12.5px;">Tasdiqlangandan so'ng Premium avtomatik ochiladi (${esc(u.latestPayment.id)}).</div>
+                  <strong>⏳ To'lovingiz ko'rib chiqilmoqda</strong>
+                  <div style="font-size:12.5px;">Tasdiqlangach avtomatik tarzda Premium tarifga o'tasiz (${esc(u.latestPayment.id)}).</div>
                 </div>
                 <button class="btn btn-outline btn-sm" id="chk-pay-btn">Holat</button>
               </div>` : ""}
