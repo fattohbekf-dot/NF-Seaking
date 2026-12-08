@@ -812,7 +812,7 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
                 "payment": payment,
                 "telegramSent": sent_ok,
                 "telegramInfo": tg_info,
-                "message": "To'lovingiz amalga oshirildi va jarayonda! Admin Telegram botda tasdiqlagandan so'ng Premium limiti avtomatik ochiladi.",
+                "message": "To'lovingiz ko'rib chiqilmoqda. Tasdiqlangach avtomatik tarzda Premium tarifga o'tasiz.",
             })
             return
 
