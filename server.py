@@ -413,7 +413,10 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
                 "brandName": config.BRAND_NAME,
                 "googleClientId": s.get("GOOGLE_CLIENT_ID", ""),
                 "basicLimit": config.BASIC_FULL_MOCK_LIMIT,
+                "sectionLimit": config.BASIC_SECTION_LIMIT,
+                "sections": list(config.FREE_SECTIONS),
                 "premiumPriceUzs": config.PREMIUM_PRICE_UZS,
+                "premiumPeriodDays": config.PREMIUM_PERIOD_DAYS,
                 "card": {
                     "number": config.CARD_NUMBER,
                     "raw": config.CARD_NUMBER_RAW,
@@ -590,7 +593,8 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/exams/check-limit":
-            ok, info = db.can_start_full_mock(user["id"])
+            module = (body.get("module") or "full_mock").strip().lower()
+            ok, info = db.can_start_section(user["id"], module)
             self._send_json(200 if ok else 403, info)
             return
 
@@ -601,16 +605,14 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
             answers = body.get("answers", {})
             is_full_mock = bool(body.get("isFullMock", False))
 
-            if is_full_mock:
-                ok, info = db.can_start_full_mock(user["id"])
-                if not ok:
-                    self._send_json(403, info)
-                    return
-
             if module in ("listening", "reading"):
                 result = grade_test(module, test_id, answers, part_id)
                 if not result:
                     self._send_json(404, {"error": "Test topilmadi"})
+                    return
+                ok, info = db.consume_section_use(user["id"], module)
+                if not ok:
+                    self._send_json(403, info)
                     return
                 att_id = db.record_attempt(
                     user["id"],
@@ -660,6 +662,14 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/recordings":
+            session_id = (body.get("sessionId") or "").strip()
+            ok, info = db.consume_section_use(
+                user["id"], "speaking", session_id=session_id, max_calls_per_session=10, max_age_hours=2
+            )
+            if not ok:
+                self._send_json(403, info)
+                return
+
             test_id = body.get("testId", "sp-1")
             part_id = body.get("partId", "part1_1")
             q_idx = int(body.get("questionIndex", 0) or 0)
@@ -706,10 +716,12 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
                 analysis,
             )
 
+            updated_user = db.enrich_user(db.get_user_by_token(auth_token))
             self._send_json(200, {
                 "recordingId": rec_id,
                 "audioUrl": audio_url,
                 "analysis": analysis,
+                "user": updated_user,
             })
             return
 
@@ -760,6 +772,14 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/ai/writing-eval":
+            session_id = (body.get("sessionId") or "").strip()
+            ok, info = db.consume_section_use(
+                user["id"], "writing", session_id=session_id, max_calls_per_session=3, max_age_hours=3
+            )
+            if not ok:
+                self._send_json(403, info)
+                return
+
             task_type = body.get("taskType", "Task 2")
             prompt = body.get("prompt", "")
             text = body.get("text", "")
@@ -775,7 +795,8 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
                 {"wordCount": res.get("wordCount", 0), "text": text[:2000]},
                 res,
             )
-            self._send_json(200, {"evaluation": res})
+            updated_user = db.enrich_user(db.get_user_by_token(auth_token))
+            self._send_json(200, {"evaluation": res, "user": updated_user})
             return
 
         if path == "/api/ai/explain":

@@ -112,7 +112,7 @@ class TelegramBotWorker:
             f"🆔 <b>To'lov ID:</b> <code>{payment['id']}</code>\n"
             f"👤 <b>Foydalanuvchi:</b> {user['name']}\n"
             f"📧 <b>Account:</b> {user['email']}\n"
-            f"💰 <b>Summa:</b> {PREMIUM_PRICE_UZS:,} so'm\n"
+            f"💰 <b>Summa:</b> {PREMIUM_PRICE_UZS:,} so'm (oyiga · barcha 4 ta bo'lim)\n"
             f"🏦 <b>Usul:</b> {payment['method'].upper()}\n"
             f"💳 <b>Karta:</b> <code>{CARD_NUMBER}</code> ({CARD_HOLDER})\n"
             f"🔢 <b>Oxirgi 4 raqam:</b> {payment.get('sender_card_last4') or '—'}\n"
@@ -235,7 +235,7 @@ class TelegramBotWorker:
                             f"✅ <b>TASDIQLANDI (ПОДТВЕРЖДЕНО)</b>\n"
                             f"🆔 {updated['id']}\n"
                             f"👤 {updated['user_name']} ({updated['user_email']})\n"
-                            f"💎 <b>{BRAND_NAME} Premium limiti 100% ochildi!</b>"
+                            f"💎 <b>{BRAND_NAME} Premium (30 kun · Reading, Speaking, Listening, Writing) ochildi!</b>"
                         )
                         if "caption" in cq["message"]:
                             self._api_call("editMessageCaption", {"chat_id": from_chat, "message_id": msg_id, "caption": done_text, "parse_mode": "HTML"})

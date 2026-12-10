@@ -3,11 +3,28 @@ import json
 import uuid
 import sqlite3
 import datetime
-from config import DATA_DIR, BASIC_FULL_MOCK_LIMIT, PREMIUM_PRICE_UZS
+import threading
+from config import (
+    DATA_DIR,
+    BASIC_FULL_MOCK_LIMIT,
+    BASIC_SECTION_LIMIT,
+    FREE_SECTIONS,
+    PREMIUM_PERIOD_DAYS,
+    PREMIUM_PRICE_UZS,
+)
 
 DB_PATH = os.path.join(DATA_DIR, "nf_sever.db")
-PREMIUM_DAYS = 30
+PREMIUM_DAYS = PREMIUM_PERIOD_DAYS
 ON_CHANGE = None   # backup.start() shu yerga zaxira funksiyasini qo'yadi
+_quota_lock = threading.Lock()
+
+SECTION_LABELS = {
+    "reading": "Reading",
+    "speaking": "Speaking",
+    "listening": "Listening",
+    "writing": "Writing",
+}
+SECTION_COL_MAP = {s: f"{s}_used" for s in FREE_SECTIONS}
 
 
 def _changed():
@@ -39,10 +56,23 @@ def init_db():
         avatar TEXT DEFAULT '',
         plan TEXT NOT NULL DEFAULT 'basic',
         full_mocks_used INTEGER NOT NULL DEFAULT 0,
+        reading_used INTEGER NOT NULL DEFAULT 0,
+        speaking_used INTEGER NOT NULL DEFAULT 0,
+        listening_used INTEGER NOT NULL DEFAULT 0,
+        writing_used INTEGER NOT NULL DEFAULT 0,
         xp INTEGER NOT NULL DEFAULT 0,
         streak_days INTEGER NOT NULL DEFAULT 1,
         last_active_date TEXT DEFAULT '',
         created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS section_sessions (
+        session_id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL,
+        module TEXT NOT NULL,
+        call_count INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES users(id)
     );
 
     CREATE TABLE IF NOT EXISTS sessions (
@@ -108,10 +138,13 @@ def init_db():
         PRIMARY KEY (user_id, date_str)
     );
     """)
-    # --- migration: premium muddati (premium_until) ---
+    # --- migration: premium muddati (premium_until) va section limit ustunlari ---
     cols = [r[1] for r in cur.execute("PRAGMA table_info(users)").fetchall()]
     if "premium_until" not in cols:
         cur.execute("ALTER TABLE users ADD COLUMN premium_until TEXT DEFAULT ''")
+    for sec_col in SECTION_COL_MAP.values():
+        if sec_col not in cols:
+            cur.execute(f"ALTER TABLE users ADD COLUMN {sec_col} INTEGER NOT NULL DEFAULT 0")
     future = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=PREMIUM_DAYS)).isoformat()
     cur.execute(
         "UPDATE users SET premium_until = ? WHERE plan = 'premium' AND (premium_until IS NULL OR premium_until = '')",
@@ -220,6 +253,10 @@ def delete_session(token: str):
     conn.close()
 
 
+def get_section_usage(user: dict) -> dict:
+    return {s: int(user.get(SECTION_COL_MAP[s]) or 0) for s in FREE_SECTIONS}
+
+
 def enrich_user(user: dict) -> dict:
     if not user:
         return None
@@ -239,7 +276,16 @@ def enrich_user(user: dict) -> dict:
 
     is_premium = user["plan"] == "premium"
     used = int(user["full_mocks_used"] or 0)
-    remaining = 999999 if is_premium else max(0, BASIC_FULL_MOCK_LIMIT - used)
+    section_usage = get_section_usage(user)
+    section_remaining = {
+        s: (999999 if is_premium else max(0, BASIC_SECTION_LIMIT - section_usage[s]))
+        for s in FREE_SECTIONS
+    }
+    exhausted_sections = [s for s in FREE_SECTIONS if not is_premium and section_remaining[s] <= 0]
+    all_sections_exhausted = (not is_premium) and len(exhausted_sections) == len(FREE_SECTIONS)
+    total_free_remaining = 999999 if is_premium else sum(section_remaining.values())
+    total_free_limit = BASIC_SECTION_LIMIT * len(FREE_SECTIONS)
+    remaining = 999999 if is_premium else min(section_remaining.values())
     today = _today()
     today_act = next((a for a in activity if a["date_str"] == today), {"tasks_completed": 0, "xp_earned": 0})
     return {
@@ -252,6 +298,13 @@ def enrich_user(user: dict) -> dict:
         "premiumUntil": (user.get("premium_until") or "") if is_premium else "",
         "fullMocksUsed": used,
         "basicLimit": BASIC_FULL_MOCK_LIMIT,
+        "sectionLimit": BASIC_SECTION_LIMIT,
+        "sectionUsage": section_usage,
+        "sectionRemaining": section_remaining,
+        "exhaustedSections": exhausted_sections,
+        "allSectionsExhausted": all_sections_exhausted,
+        "totalFreeRemaining": total_free_remaining,
+        "totalFreeLimit": total_free_limit,
         "remainingMocks": remaining,
         "xp": user["xp"],
         "level": max(1, (user["xp"] // 400) + 1),
@@ -262,7 +315,40 @@ def enrich_user(user: dict) -> dict:
     }
 
 
-def can_start_full_mock(user_id: str) -> tuple[bool, dict]:
+def _limit_error_payload(module: str, usage: dict, remaining_map: dict, exhausted: list[str] | None = None) -> dict:
+    if module in FREE_SECTIONS:
+        label = SECTION_LABELS[module]
+        used = usage[module]
+        return {
+            "error": (
+                f"{label} bo'limi uchun bepul limit tugadi ({used}/{BASIC_SECTION_LIMIT}). "
+                f"Barcha 4 ta bo'lim (Reading, Speaking, Listening, Writing) uchun Premiumga o'ting — oyiga {PREMIUM_PRICE_UZS:,} so'm!"
+            ),
+            "limitReached": True,
+            "module": module,
+            "used": used,
+            "limit": BASIC_SECTION_LIMIT,
+            "sectionUsage": usage,
+            "sectionRemaining": remaining_map,
+        }
+    ex_list = exhausted or [s for s in FREE_SECTIONS if usage[s] >= BASIC_SECTION_LIMIT]
+    names = ", ".join(SECTION_LABELS[s] for s in ex_list)
+    return {
+        "error": (
+            f"{names} bo'limi uchun bepul limit tugadi (2/2). "
+            f"Barcha 4 ta bo'lim va Full Mock uchun Premiumga o'ting — oyiga {PREMIUM_PRICE_UZS:,} so'm!"
+        ),
+        "limitReached": True,
+        "module": "full_mock",
+        "exhaustedSections": ex_list,
+        "limit": BASIC_SECTION_LIMIT,
+        "sectionUsage": usage,
+        "sectionRemaining": remaining_map,
+    }
+
+
+def can_start_section(user_id: str, module: str = "full_mock") -> tuple[bool, dict]:
+    mod = (module or "full_mock").strip().lower()
     conn = get_conn()
     expire_premium(conn)
     row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
@@ -271,16 +357,116 @@ def can_start_full_mock(user_id: str) -> tuple[bool, dict]:
         return False, {"error": "User not found"}
     u = dict(row)
     if u["plan"] == "premium":
-        return True, {"remaining": 999999, "plan": "premium"}
-    used = int(u["full_mocks_used"] or 0)
-    if used >= BASIC_FULL_MOCK_LIMIT:
-        return False, {
-            "error": "Basic tarif limiti tugadi (2/2 Full Mock bajarildi). Premium tarifga o'ting!",
-            "limitReached": True,
-            "used": used,
-            "limit": BASIC_FULL_MOCK_LIMIT,
+        return True, {
+            "remaining": 999999,
+            "plan": "premium",
+            "module": mod,
+            "sectionRemaining": {s: 999999 for s in FREE_SECTIONS},
         }
-    return True, {"remaining": BASIC_FULL_MOCK_LIMIT - used, "plan": "basic"}
+    usage = get_section_usage(u)
+    remaining_map = {s: max(0, BASIC_SECTION_LIMIT - usage[s]) for s in FREE_SECTIONS}
+    if mod in FREE_SECTIONS:
+        if usage[mod] >= BASIC_SECTION_LIMIT:
+            return False, _limit_error_payload(mod, usage, remaining_map)
+        return True, {
+            "remaining": remaining_map[mod],
+            "plan": "basic",
+            "module": mod,
+            "limit": BASIC_SECTION_LIMIT,
+            "sectionUsage": usage,
+            "sectionRemaining": remaining_map,
+        }
+    exhausted = [s for s in FREE_SECTIONS if usage[s] >= BASIC_SECTION_LIMIT]
+    if exhausted:
+        return False, _limit_error_payload("full_mock", usage, remaining_map, exhausted)
+    return True, {
+        "remaining": min(remaining_map.values()),
+        "plan": "basic",
+        "module": "full_mock",
+        "limit": BASIC_SECTION_LIMIT,
+        "sectionUsage": usage,
+        "sectionRemaining": remaining_map,
+    }
+
+
+def can_start_full_mock(user_id: str) -> tuple[bool, dict]:
+    return can_start_section(user_id, "full_mock")
+
+
+def consume_section_use(
+    user_id: str,
+    module: str,
+    session_id: str = "",
+    max_calls_per_session: int = 1,
+    max_age_hours: int = 3,
+) -> tuple[bool, dict]:
+    mod = (module or "").strip().lower()
+    if mod not in FREE_SECTIONS:
+        return True, {"plan": "basic", "consumed": False}
+
+    sid = (session_id or "").strip()[:120]
+    with _quota_lock:
+        conn = get_conn()
+        expire_premium(conn)
+        cur = conn.cursor()
+        row = cur.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+        if not row:
+            conn.close()
+            return False, {"error": "User not found"}
+        u = dict(row)
+        if u["plan"] == "premium":
+            conn.close()
+            return True, {"plan": "premium", "consumed": False}
+
+        now_dt = datetime.datetime.now(datetime.timezone.utc)
+        now_iso = now_dt.isoformat()
+
+        if sid:
+            srow = cur.execute(
+                "SELECT * FROM section_sessions WHERE session_id = ?",
+                (sid,),
+            ).fetchone()
+            if srow and srow["user_id"] == user_id and srow["module"] == mod:
+                valid_window = False
+                try:
+                    created_dt = datetime.datetime.fromisoformat(srow["created_at"])
+                    valid_window = (now_dt - created_dt) <= datetime.timedelta(hours=max_age_hours)
+                except Exception:
+                    valid_window = False
+                if valid_window and int(srow["call_count"] or 0) < max_calls_per_session:
+                    cur.execute(
+                        "UPDATE section_sessions SET call_count = call_count + 1 WHERE session_id = ?",
+                        (sid,),
+                    )
+                    conn.commit()
+                    conn.close()
+                    return True, {"plan": "basic", "consumed": False, "sessionReused": True}
+
+        usage = get_section_usage(u)
+        remaining_map = {s: max(0, BASIC_SECTION_LIMIT - usage[s]) for s in FREE_SECTIONS}
+        if usage[mod] >= BASIC_SECTION_LIMIT:
+            conn.close()
+            return False, _limit_error_payload(mod, usage, remaining_map)
+
+        col = SECTION_COL_MAP[mod]
+        cur.execute(f"UPDATE users SET {col} = {col} + 1 WHERE id = ?", (user_id,))
+        if sid:
+            cur.execute(
+                """
+                INSERT OR REPLACE INTO section_sessions (session_id, user_id, module, call_count, created_at)
+                VALUES (?, ?, ?, 1, ?)
+                """,
+                (sid, user_id, mod, now_iso),
+            )
+        conn.commit()
+        conn.close()
+        _changed()
+        return True, {
+            "plan": "basic",
+            "consumed": True,
+            "module": mod,
+            "remaining": max(0, BASIC_SECTION_LIMIT - (usage[mod] + 1)),
+        }
 
 
 def record_attempt(user_id: str, module: str, test_id: str, part_id: str, raw_score: int, max_score: int, multilevel_score: int, cefr_level: str, details: dict, ai_feedback: dict):
