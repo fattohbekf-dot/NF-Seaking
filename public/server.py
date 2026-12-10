@@ -590,8 +590,18 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/exams/check-limit":
-            ok, info = db.can_start_full_mock(user["id"])
+            ok, info = db.can_start_section(user["id"])
             self._send_json(200 if ok else 403, info)
+            return
+
+        if path == "/api/sections/start":
+            module = (body.get("module") or "").strip()
+            ok, info = db.start_section(user["id"], module)
+            if not ok:
+                self._send_json(403 if info.get("limitReached") else 400, info)
+                return
+            updated_user = db.enrich_user(db.get_user_by_token(auth_token))
+            self._send_json(200, {"ok": True, "user": updated_user})
             return
 
         if path == "/api/exams/submit":
@@ -601,10 +611,10 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
             answers = body.get("answers", {})
             is_full_mock = bool(body.get("isFullMock", False))
 
-            if is_full_mock:
-                ok, info = db.can_start_full_mock(user["id"])
-                if not ok:
-                    self._send_json(403, info)
+            gate_modules = list(config.SECTION_MODULES) if module == "full_mock" else [module]
+            for gm in gate_modules:
+                if gm in config.SECTION_MODULES and not db.has_section_ticket(user["id"], gm):
+                    self._send_json(403, {"error": db.LIMIT_MESSAGE, "limitReached": True})
                     return
 
             if module in ("listening", "reading"):
@@ -660,6 +670,9 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/recordings":
+            if not db.has_section_ticket(user["id"], "speaking"):
+                self._send_json(403, {"error": db.LIMIT_MESSAGE, "limitReached": True})
+                return
             test_id = body.get("testId", "sp-1")
             part_id = body.get("partId", "part1_1")
             q_idx = int(body.get("questionIndex", 0) or 0)
@@ -760,6 +773,9 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/ai/writing-eval":
+            if not db.has_section_ticket(user["id"], "writing"):
+                self._send_json(403, {"error": db.LIMIT_MESSAGE, "limitReached": True})
+                return
             task_type = body.get("taskType", "Task 2")
             prompt = body.get("prompt", "")
             text = body.get("text", "")
