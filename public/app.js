@@ -39,6 +39,27 @@
       setTimeout(() => el.remove(), 3500);
     },
 
+    sectionLimit() {
+      return (this.config && this.config.sectionLimit) || (this.user && this.user.sectionLimit) || 2;
+    },
+
+    sectionRemaining(mod) {
+      const u = this.user;
+      const lim = this.sectionLimit();
+      if (!u) return lim;
+      if (u.isPremium) return 999999;
+      if (u.sectionRemaining && typeof u.sectionRemaining[mod] === "number") return u.sectionRemaining[mod];
+      return u.remainingMocks != null ? u.remainingMocks : lim;
+    },
+
+    sectionUsed(mod) {
+      const u = this.user;
+      const lim = this.sectionLimit();
+      if (!u) return 0;
+      if (u.sectionUsage && typeof u.sectionUsage[mod] === "number") return u.sectionUsage[mod];
+      return Math.max(0, lim - this.sectionRemaining(mod));
+    },
+
     _localStoreGet(k, defVal) {
       try {
         const raw = localStorage.getItem("nf_local_" + k);
@@ -94,6 +115,55 @@
       return { title: t.title, rawScore: okCnt, maxScore: total, multilevelScore: multi, cefrLevel: band.level, breakdown: bd, answerKey: key };
     },
 
+    _syncLocalQuota(u) {
+      const lim = 2;
+      const secs = ["reading", "speaking", "listening", "writing"];
+      u.sectionUsage = u.sectionUsage || { reading: 0, speaking: 0, listening: 0, writing: 0 };
+      u.sectionLimit = lim;
+      u.basicLimit = lim;
+      u.sectionRemaining = {};
+      u.exhaustedSections = [];
+      secs.forEach((s) => {
+        const used = Number(u.sectionUsage[s] || 0);
+        u.sectionUsage[s] = used;
+        const rem = u.isPremium ? 999999 : Math.max(0, lim - used);
+        u.sectionRemaining[s] = rem;
+        if (!u.isPremium && rem <= 0) u.exhaustedSections.push(s);
+      });
+      u.allSectionsExhausted = !u.isPremium && u.exhaustedSections.length === secs.length;
+      u.totalFreeLimit = lim * secs.length;
+      u.totalFreeRemaining = u.isPremium ? 999999 : secs.reduce((acc, s) => acc + u.sectionRemaining[s], 0);
+      u.remainingMocks = u.isPremium ? 999999 : Math.min(...secs.map((s) => u.sectionRemaining[s]));
+      return u;
+    },
+
+    _localConsumeSection(u, mod, sessionId = "", maxCalls = 1) {
+      this._syncLocalQuota(u);
+      if (u.isPremium) return;
+      const labels = { reading: "Reading", speaking: "Speaking", listening: "Listening", writing: "Writing" };
+      if (sessionId) {
+        const sess = this._localStoreGet("sessions", {});
+        const cur = sess[sessionId];
+        if (cur && cur.module === mod && cur.count < maxCalls) {
+          cur.count += 1;
+          this._localStoreSet("sessions", sess);
+          return;
+        }
+      }
+      if ((u.sectionUsage[mod] || 0) >= 2) {
+        const err = new Error(`${labels[mod] || mod} bo'limi uchun bepul limit tugadi (2/2). Barcha 4 ta bo'lim uchun Premiumga o'ting — oyiga 30,000 so'm!`);
+        err.status = 403;
+        throw err;
+      }
+      u.sectionUsage[mod] = (u.sectionUsage[mod] || 0) + 1;
+      if (sessionId) {
+        const sess = this._localStoreGet("sessions", {});
+        sess[sessionId] = { module: mod, count: 1 };
+        this._localStoreSet("sessions", sess);
+      }
+      this._syncLocalQuota(u);
+    },
+
     async _localApi(url, opts = {}) {
       const body = opts.body ? JSON.parse(opts.body) : {};
       const today = new Date().toISOString().slice(0, 10);
@@ -102,7 +172,10 @@
           brandName: "NF CEFR",
           googleClientId: "",
           basicLimit: 2,
+          sectionLimit: 2,
+          sections: ["reading", "speaking", "listening", "writing"],
           premiumPriceUzs: 30000,
+          premiumPeriodDays: 30,
           card: { number: "9860 1606 3961 3209", raw: "9860160639613209", holder: "Nuriddin Toshpo'latov", type: "Humo" },
           clickMerchantId: "", clickServiceId: "", paymeMerchantId: ""
         };
@@ -114,20 +187,23 @@
         if (!email || !email.includes("@")) throw new Error("Google email manzilini kiriting");
         let u = this._localStoreGet("user", null);
         if (!u || u.email !== email) {
-          u = { id: "local_" + Date.now(), email, name, plan: "basic", fullMocksUsed: 0, basicLimit: 2, remainingMocks: 2, isPremium: false, xp: 20, level: 1, streakDays: 1, todayTasks: 0, activityMap: [{ date_str: today, tasks_completed: 1 }], latestPayment: null };
+          u = this._syncLocalQuota({ id: "local_" + Date.now(), email, name, plan: "basic", fullMocksUsed: 0, isPremium: false, xp: 20, level: 1, streakDays: 1, todayTasks: 0, activityMap: [{ date_str: today, tasks_completed: 1 }], latestPayment: null });
         } else {
           u.name = name;
+          this._syncLocalQuota(u);
         }
         this._localStoreSet("user", u);
         return { token: "local_tok_" + u.id, user: u };
       }
       let u = this._localStoreGet("user", null);
       if (!u) { const err = new Error("Unauthorized"); err.status = 401; throw err; }
+      this._syncLocalQuota(u);
       if (url === "/api/auth/me") return { user: u };
       if (url === "/api/auth/logout") return { ok: true };
       if (url === "/api/attempts") return { attempts: this._localStoreGet("attempts", []) };
       if (url === "/api/recordings") {
         if ((opts.method || "GET").toUpperCase() === "GET") return { recordings: this._localStoreGet("recordings", []) };
+        this._localConsumeSection(u, "speaking", body.sessionId || "", 10);
         const txt = (body.transcript || "").trim();
         const words = txt ? txt.split(/\s+/).filter(Boolean) : [];
         const dur = Math.max(1, Number(body.durationSec || 1));
@@ -151,17 +227,30 @@
         recs.unshift({ id: "rec_" + Date.now(), test_id: body.testId, part_id: body.partId, question_text: body.questionText, audioUrl: body.audioBase64, transcript: analysis.transcript, aiAnalysis: analysis, created_at: new Date().toISOString() });
         this._localStoreSet("recordings", recs.slice(0, 15));
         u.xp += 10; u.todayTasks = Math.min(3, (u.todayTasks || 0) + 1); this._localStoreSet("user", u);
-        return { recordingId: recs[0].id, audioUrl: body.audioBase64, analysis };
+        return { recordingId: recs[0].id, audioUrl: body.audioBase64, analysis, user: u };
       }
       if (url === "/api/exams/check-limit") {
-        if (!u.isPremium && u.remainingMocks <= 0) {
-          const err = new Error("Basic tarif limiti tugadi (2/2 Full Mock bajarildi). Premium tarifga o'ting!");
-          err.status = 403; throw err;
+        const mod = (body.module || "full_mock").toLowerCase();
+        const labels = { reading: "Reading", speaking: "Speaking", listening: "Listening", writing: "Writing" };
+        if (!u.isPremium) {
+          if (labels[mod]) {
+            if ((u.sectionRemaining[mod] || 0) <= 0) {
+              const err = new Error(`${labels[mod]} bo'limi uchun bepul limit tugadi (2/2). Barcha 4 ta bo'lim uchun Premiumga o'ting — oyiga 30,000 so'm!`);
+              err.status = 403; throw err;
+            }
+            return { remaining: u.sectionRemaining[mod], plan: u.plan, module: mod, sectionRemaining: u.sectionRemaining };
+          }
+          if (u.exhaustedSections.length > 0) {
+            const names = u.exhaustedSections.map((s) => labels[s]).join(", ");
+            const err = new Error(`${names} bo'limi uchun bepul limit tugadi (2/2). Barcha 4 ta bo'lim va Full Mock uchun Premiumga o'ting — oyiga 30,000 so'm!`);
+            err.status = 403; throw err;
+          }
         }
-        return { remaining: u.remainingMocks, plan: u.plan };
+        return { remaining: u.remainingMocks, plan: u.plan, module: mod, sectionRemaining: u.sectionRemaining };
       }
       if (url === "/api/exams/submit") {
         if (body.module === "listening" || body.module === "reading") {
+          this._localConsumeSection(u, body.module);
           const res = this._localGrade(body.module, body.testId, body.answers || {}, body.partId || "full");
           const atts = this._localStoreGet("attempts", []);
           atts.unshift({ id: "att_" + Date.now(), module: body.module, test_id: body.testId, part_id: body.partId || "full", raw_score: res.rawScore, max_score: res.maxScore, multilevel_score: res.multilevelScore, cefr_level: res.cefrLevel, created_at: new Date().toISOString() });
@@ -175,16 +264,19 @@
           const scores = [liRes ? liRes.multilevelScore : 0, reRes ? reRes.multilevelScore : 0, Number(body.writingScore || 0), Number(body.speakingScore || 0)].filter((x) => x > 0);
           const overall = Math.round(scores.reduce((a, b) => a + b, 0) / Math.max(1, scores.length));
           const cefr = overall >= 65 ? "C1" : (overall >= 51 ? "B2" : (overall >= 38 ? "B1" : "A2"));
-          if (!u.isPremium) { u.fullMocksUsed += 1; u.remainingMocks = Math.max(0, 2 - u.fullMocksUsed); }
+          u.fullMocksUsed = (u.fullMocksUsed || 0) + 1;
+          this._syncLocalQuota(u);
           u.xp += 25; this._localStoreSet("user", u);
           return { overallScore: overall, cefrLevel: cefr, listening: liRes, reading: reRes, user: u };
         }
       }
       if (url === "/api/ai/writing-eval") {
+        this._localConsumeSection(u, "writing", body.sessionId || "", 3);
+        this._localStoreSet("user", u);
         const wc = (body.text || "").trim().split(/\s+/).filter(Boolean).length;
         const multi = Math.min(75, Math.max(35, Math.round(35 + Math.min(wc, 200) * 0.18)));
         const cefr = multi >= 65 ? "C1" : (multi >= 51 ? "B2" : "B1");
-        return { evaluation: { engine: "NF CEFR Smart Writing Grader", wordCount: wc, multilevelScore: multi, cefrLevel: cefr, summaryUz: `Matn hajmi: ${wc} so'z. Taxminiy natija: ${cefr} (${multi}/75 ball).`, criteria: { taskAchievement: { score: 75, note: `${wc} so'z` }, coherence: { score: 72, note: "Paragraf tuzilmasi" }, lexical: { score: 70, note: "Akademik lug'at" }, grammar: { score: 72, note: "Gap tuzilishi" } }, corrections: [] } };
+        return { user: u, evaluation: { engine: "NF CEFR Smart Writing Grader", wordCount: wc, multilevelScore: multi, cefrLevel: cefr, summaryUz: `Matn hajmi: ${wc} so'z. Taxminiy natija: ${cefr} (${multi}/75 ball).`, criteria: { taskAchievement: { score: 75, note: `${wc} so'z` }, coherence: { score: 72, note: "Paragraf tuzilmasi" }, lexical: { score: 70, note: "Akademik lug'at" }, grammar: { score: 72, note: "Gap tuzilishi" } }, corrections: [] } };
       }
       if (url === "/api/ai/explain") {
         const expl = [];
@@ -451,7 +543,7 @@
                 <span style="font-size:26px;">💎</span>
                 <div>
                   <h2 style="font-size:20px;font-weight:900;">NF CEFR Premium</h2>
-                  <p style="font-size:13px;color:var(--muted);">Cheksiz Full Mock + barcha AI tahlillar · <strong>30,000 so'm</strong></p>
+                  <p style="font-size:13px;color:var(--muted);">Barcha 4 ta bo'lim (Reading, Speaking, Listening, Writing) + Full Mock cheksiz · <strong>oyiga 30,000 so'm</strong></p>
                 </div>
               </div>
 
@@ -563,7 +655,7 @@
     // ==================== FULL MULTILEVEL MOCK ORCHESTRATOR ====================
     async startFullMock(mockPkg) {
       try {
-        await this.api("/api/exams/check-limit", { method: "POST", body: "{}" });
+        await this.api("/api/exams/check-limit", { method: "POST", body: JSON.stringify({ module: "full_mock" }) });
       } catch (err) {
         this.toast(err.message, "err");
         this.openPremiumModal();
@@ -680,8 +772,8 @@
 
             <div class="auth-card">
               <div class="promo-banner">
-                <h3>🎁 Basic tarif: 2 ta Full Mock bepul</h3>
-                <p>Premium tarif atigi 30,000 so'm — cheksiz Full Mock, barcha bo'limlar va AI tahlil!</p>
+                <h3>🎁 Basic tarif: Har bir bo'limdan 2 martadan bepul</h3>
+                <p>Reading, Speaking, Listening va Writing — har biridan 2 ta bepul urinish. Oyiga 30,000 so'm Premium bilan barcha 4 ta bo'lim cheksiz!</p>
               </div>
 
               ${hasTgWebApp ? `
@@ -886,6 +978,18 @@
       }
 
       const pendingPay = u.latestPayment && u.latestPayment.status === "pending" && !u.isPremium;
+      const lim = this.sectionLimit();
+      const remR = this.sectionRemaining("reading");
+      const remS = this.sectionRemaining("speaking");
+      const remL = this.sectionRemaining("listening");
+      const remW = this.sectionRemaining("writing");
+      const totalRem = u.isPremium ? 999999 : (remR + remS + remL + remW);
+      const totalLim = lim * 4;
+      const anyExhausted = !u.isPremium && (remR <= 0 || remS <= 0 || remL <= 0 || remW <= 0);
+      const allExhausted = !u.isPremium && (remR <= 0 && remS <= 0 && remL <= 0 && remW <= 0);
+      const modFooterBadge = (rem) => u.isPremium
+        ? `💎 Cheksiz`
+        : (rem > 0 ? `${rem}/${lim} bepul` : `🔒 Limit tugadi`);
 
       document.getElementById("app").innerHTML = `
         <div class="app-shell">
@@ -900,7 +1004,7 @@
                 <span class="pill-badge streak">🔥 ${u.streakDays} kun</span>
                 ${u.isPremium
                   ? `<span class="pill-badge premium">💎 PREMIUM${u.premiumUntil ? " · " + new Date(u.premiumUntil).toLocaleDateString("uz-UZ") + " gacha" : ""}</span>`
-                  : `<button class="pill-badge basic" id="hdr-upg-btn">${pendingPay ? "⏳ To'lov ko'rib chiqilmoqda" : `Basic (${u.remainingMocks}/${u.basicLimit} Mock) · 💎 30,000`}</button>`}
+                  : `<button class="pill-badge basic" id="hdr-upg-btn">${pendingPay ? "⏳ To'lov ko'rib chiqilmoqda" : (allExhausted ? "🔒 Limit tugadi · 💎 30,000/oy" : `Basic (${totalRem}/${totalLim} bepul) · 💎 30,000/oy`)}</button>`}
               </div>
             </div>
 
@@ -926,7 +1030,11 @@
 
             <div class="fullmock-hero">
               <div>
-                <div class="limit-tag">${u.isPremium ? "💎 Cheksiz Full Mock" : `🎁 Basic Limit: ${u.remainingMocks} / ${u.basicLimit} ta Full Mock qoldi`}</div>
+                <div class="limit-tag">${u.isPremium
+                  ? "💎 Cheksiz Full Mock &amp; 4 ta bo'lim"
+                  : (anyExhausted
+                    ? "🔒 Bo'lim limiti tugadi — Barcha 4 ta bo'lim uchun Premium (oyiga 30,000 so'm)"
+                    : `🎁 Har bir bo'limda 2 tadan bepul (R:${remR}/${lim} · S:${remS}/${lim} · L:${remL}/${lim} · W:${remW}/${lim})`)}</div>
                 <h2>Full Multilevel Imtihon Simulyatori</h2>
                 <p>Listening (35m) + Reading (60m) + Writing (60m) + Speaking (15m) — haqiqiy DTM sertifikat imtihoni formatida!</p>
               </div>
@@ -940,7 +1048,7 @@
                   <div class="mod-title">Speaking</div>
                   <div class="mod-sub">Part 1.1, 1.2, 2, 3 + AI ovoz transkript</div>
                 </div>
-                <div class="mod-footer"><span>${ex.speaking.length} ta to'plam</span><span class="mod-arrow">→</span></div>
+                <div class="mod-footer"><span>${ex.speaking.length} ta to'plam · ${modFooterBadge(remS)}</span><span class="mod-arrow">→</span></div>
               </div>
 
               <div class="module-card writing" data-mod="writing">
@@ -949,7 +1057,7 @@
                   <div class="mod-title">Writing</div>
                   <div class="mod-sub">Task 1.1, 1.2, 2 + C1 namuna javoblar</div>
                 </div>
-                <div class="mod-footer"><span>${ex.writing.length} ta to'plam</span><span class="mod-arrow">→</span></div>
+                <div class="mod-footer"><span>${ex.writing.length} ta to'plam · ${modFooterBadge(remW)}</span><span class="mod-arrow">→</span></div>
               </div>
 
               <div class="module-card reading" data-mod="reading">
@@ -958,7 +1066,7 @@
                   <div class="mod-title">Reading</div>
                   <div class="mod-sub">5 part turi + Split-screen + Marker</div>
                 </div>
-                <div class="mod-footer"><span>${ex.reading.length} ta to'plam</span><span class="mod-arrow">→</span></div>
+                <div class="mod-footer"><span>${ex.reading.length} ta to'plam · ${modFooterBadge(remR)}</span><span class="mod-arrow">→</span></div>
               </div>
 
               <div class="module-card listening" data-mod="listening">
@@ -967,7 +1075,7 @@
                   <div class="mod-title">Listening</div>
                   <div class="mod-sub">6 part turi + Original MP3 + Xarita</div>
                 </div>
-                <div class="mod-footer"><span>${ex.listening.length} ta to'plam</span><span class="mod-arrow">→</span></div>
+                <div class="mod-footer"><span>${ex.listening.length} ta to'plam · ${modFooterBadge(remL)}</span><span class="mod-arrow">→</span></div>
               </div>
             </div>
 
@@ -1042,14 +1150,28 @@
         ],
       }[mod];
 
+      const u = this.user;
+      const lim = this.sectionLimit();
+      const rem = this.sectionRemaining(mod);
+      const secLimitHit = !u.isPremium && rem <= 0;
+
       document.getElementById("app").innerHTML = `
         <div class="app-shell">
           <div class="app-container">
             <div class="top-nav-bar">
               <button class="back-btn" id="hub-back-btn">‹ Orqaga</button>
               <div class="page-title">${meta.title}</div>
-              <div></div>
+              <span class="pill-badge ${u.isPremium ? "premium" : "basic"}">${u.isPremium ? "💎 Cheksiz" : (secLimitHit ? "🔒 0/" + lim + " qoldi" : `${rem}/${lim} bepul`)}</span>
             </div>
+
+            ${secLimitHit ? `
+              <div class="white-card" style="background:linear-gradient(135deg,#FEF3C7,#FFFBEB);border-color:#F59E0B;">
+                <h3 style="color:#92400E;margin-bottom:6px;">🔒 ${meta.title} bo'limi uchun bepul limit tugadi (${lim} / ${lim} ishlatildi)</h3>
+                <p style="font-size:13.5px;color:#78350F;margin-bottom:12px;">
+                  Barcha 4 ta bo'lim (Reading, Speaking, Listening, Writing) va Full Mockni cheksiz ochish uchun Premiumga o'ting — oyiga 30,000 so'm!
+                </p>
+                <button class="btn btn-gold" id="hub-upg-btn">💎 Premiumga o'tish (oyiga 30,000 so'm)</button>
+              </div>` : ""}
 
             <div class="hub-card ${meta.color}" id="hub-quick-full">
               <div>
@@ -1105,8 +1227,20 @@
       this.bindBottomNav();
       const backToHub = () => { this.subView = "module-hub"; this.render(); };
       document.getElementById("hub-back-btn").onclick = () => { this.subView = null; this.render(); };
+      const hubUpg = document.getElementById("hub-upg-btn");
+      if (hubUpg) hubUpg.onclick = () => this.openPremiumModal();
 
-      const launchTest = (testObj, partKey) => {
+      const launchTest = async (testObj, partKey) => {
+        try {
+          await this.api("/api/exams/check-limit", {
+            method: "POST",
+            body: JSON.stringify({ module: mod }),
+          });
+        } catch (err) {
+          this.toast(err.message, "err");
+          this.openPremiumModal();
+          return;
+        }
         if (mod === "speaking") window.SpeakingSim.start(testObj, partKey === "full" ? "all" : partKey, backToHub, null);
         else if (mod === "listening") window.ListeningSim.start(testObj, partKey, false, backToHub, null);
         else if (mod === "reading") window.ReadingSim.start(testObj, partKey, false, backToHub, null);
@@ -1128,7 +1262,12 @@
     renderFullMocksTab() {
       const u = this.user;
       const mocks = this.exams.fullMocks;
-      const limitHit = !u.isPremium && u.remainingMocks <= 0;
+      const lim = this.sectionLimit();
+      const remR = this.sectionRemaining("reading");
+      const remS = this.sectionRemaining("speaking");
+      const remL = this.sectionRemaining("listening");
+      const remW = this.sectionRemaining("writing");
+      const limitHit = !u.isPremium && (remR <= 0 || remS <= 0 || remL <= 0 || remW <= 0);
 
       document.getElementById("app").innerHTML = `
         <div class="app-shell">
@@ -1140,16 +1279,16 @@
               </div>
               ${u.isPremium
                 ? `<span class="pill-badge premium">💎 Cheksiz ruxsat</span>`
-                : `<span class="pill-badge basic">Basic: ${u.remainingMocks} / ${u.basicLimit} ta qoldi</span>`}
+                : `<span class="pill-badge basic">R:${remR}/${lim} · S:${remS}/${lim} · L:${remL}/${lim} · W:${remW}/${lim}</span>`}
             </div>
 
             ${limitHit ? `
               <div class="white-card" style="background:linear-gradient(135deg,#FEF3C7,#FFFBEB);border-color:#F59E0B;">
-                <h3 style="color:#92400E;margin-bottom:6px;">🔒 Basic tarifi limiti tugadi (2 / 2 Full Mock bajarildi)</h3>
+                <h3 style="color:#92400E;margin-bottom:6px;">🔒 Basic tarifi limiti tugadi</h3>
                 <p style="font-size:13.5px;color:#78350F;margin-bottom:12px;">
-                  Cheksiz Full Mock imtihonlar va barcha AI funksiyalarni ochish uchun Premiumga o'ting (30,000 so'm).
+                  Har bir bo'lim (Reading, Speaking, Listening, Writing) uchun 2 martalik bepul urinish limiti tugadi. Barcha 4 ta bo'lim va Full Mockni ochish uchun Premiumga o'ting (oyiga 30,000 so'm).
                 </p>
-                <button class="btn btn-gold" id="fm-upg-btn">💎 Premiumga o'tish (30,000 so'm)</button>
+                <button class="btn btn-gold" id="fm-upg-btn">💎 Premiumga o'tish (oyiga 30,000 so'm)</button>
               </div>` : ""}
 
             ${mocks.map((m) => `
@@ -1258,13 +1397,15 @@
                   <h2 style="font-size:20px;font-weight:900;">${esc(u.name)}</h2>
                   <p style="font-size:13px;color:var(--muted);">${esc(u.email)}</p>
                   <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;">
-                    <span class="pill-badge ${u.isPremium ? "premium" : "basic"}">${u.isPremium ? "💎 PREMIUM (Cheksiz)" : `Basic · ${u.remainingMocks}/${u.basicLimit} Full Mock`}</span>
+                    <span class="pill-badge ${u.isPremium ? "premium" : "basic"}">${u.isPremium
+                      ? "💎 PREMIUM (Barcha 4 bo'lim cheksiz)"
+                      : `Basic · R:${this.sectionRemaining("reading")}/${this.sectionLimit()} S:${this.sectionRemaining("speaking")}/${this.sectionLimit()} L:${this.sectionRemaining("listening")}/${this.sectionLimit()} W:${this.sectionRemaining("writing")}/${this.sectionLimit()}`}</span>
                     <span class="pill-badge streak">🔥 ${u.streakDays} kun · ${u.xp} XP</span>
                   </div>
                 </div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                ${!u.isPremium ? `<button class="btn btn-gold btn-sm" id="prof-upg-btn">💎 Premium (30,000 so'm)</button>` : ""}
+                ${!u.isPremium ? `<button class="btn btn-gold btn-sm" id="prof-upg-btn">💎 Premium (oyiga 30,000 so'm)</button>` : ""}
                 <button class="btn btn-danger btn-sm" id="prof-out-btn">Chiqish</button>
               </div>
             </div>

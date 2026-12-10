@@ -164,6 +164,7 @@
       this.state = {
         test,
         partFilter: partFilter || "all",
+        sessionId: "sp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
         queue,
         idx: 0,
         phase: "examiner_speaking", // examiner_speaking | prep | recording | finalizing | summary | text_fallback
@@ -472,6 +473,7 @@
           const res = await window.NF.api("/api/recordings", {
             method: "POST",
             body: JSON.stringify({
+              sessionId: this.state.sessionId,
               testId: this.state.test.id,
               partId: cur.partId,
               questionIndex: cur.qIndex,
@@ -484,6 +486,9 @@
           });
           return { item: cur, res };
         } catch (err) {
+          if (err && err.status === 403) {
+            return { item: cur, limitError: err.message, res: { audioUrl: "", analysis: { engine: "NF CEFR", transcript: "", multilevelScore: 0, cefrLevel: "—", summaryUz: err.message, grammarFixes: [] } } };
+          }
           return { item: cur, res: { audioUrl: "", analysis: { engine: "NF CEFR AI", transcript: transcriptSnap || "[Tahlil xatosi]", multilevelScore: 42, cefrLevel: "B1", summaryUz: "Tahlil jarayonida xatolik yuz berdi.", grammarFixes: [] } } };
         }
       })();
@@ -499,6 +504,7 @@
       const uploadPromise = window.NF.api("/api/recordings", {
         method: "POST",
         body: JSON.stringify({
+          sessionId: this.state.sessionId,
           testId: this.state.test.id,
           partId: cur.partId,
           questionIndex: cur.qIndex,
@@ -508,10 +514,15 @@
           mimeType: "audio/webm",
           audioBase64: "",
         }),
-      }).then((res) => ({ item: cur, res })).catch(() => ({
-        item: cur,
-        res: { audioUrl: "", analysis: { engine: "NF CEFR AI", transcript: clean, multilevelScore: 48, cefrLevel: "B1", summaryUz: "Javob saqlandi.", grammarFixes: [] } }
-      }));
+      }).then((res) => ({ item: cur, res })).catch((err) => {
+        if (err && err.status === 403) {
+          return { item: cur, limitError: err.message, res: { audioUrl: "", analysis: { engine: "NF CEFR", transcript: clean, multilevelScore: 0, cefrLevel: "—", summaryUz: err.message, grammarFixes: [] } } };
+        }
+        return {
+          item: cur,
+          res: { audioUrl: "", analysis: { engine: "NF CEFR AI", transcript: clean, multilevelScore: 48, cefrLevel: "B1", summaryUz: "Javob saqlandi.", grammarFixes: [] } }
+        };
+      });
       this._pendingUploads.push(uploadPromise);
       this.advanceToNextOrFinish();
     },
@@ -527,6 +538,15 @@
         this.render();
         const settled = await Promise.all(this._pendingUploads);
         if (!this.state) return;
+        const limitHitItem = settled.find((r) => r && r.limitError);
+        if (limitHitItem) {
+          window.NF.toast(limitHitItem.limitError, "err");
+          this.cleanup();
+          st.onBack();
+          window.NF.refreshUser();
+          window.NF.openPremiumModal();
+          return;
+        }
         st.results = settled;
         window.NF.refreshUser();
         if (st.onFullMockNext) {
@@ -831,6 +851,7 @@
         this.loadAiExplain();
       } catch (err) {
         window.NF.toast("Tekshirishda xato: " + err.message, "err");
+        if (err && err.status === 403) window.NF.openPremiumModal();
       }
     },
 
@@ -1142,6 +1163,7 @@
         this.loadAiExplain();
       } catch (err) {
         window.NF.toast("Tekshirishda xato: " + err.message, "err");
+        if (err && err.status === 403) window.NF.openPremiumModal();
       }
     },
 
@@ -1394,6 +1416,7 @@
       this.state = {
         test,
         taskKeys,
+        sessionId: "wr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
         activeTask: taskKeys[0],
         isFullMock: !!isFullMock,
         texts: { task1_1: "", task1_2: "", task2: "" },
@@ -1429,6 +1452,7 @@
           const res = await window.NF.api("/api/ai/writing-eval", {
             method: "POST",
             body: JSON.stringify({
+              sessionId: st.sessionId,
               testId: st.test.id,
               taskType: task.label,
               prompt: task.prompt,
@@ -1445,6 +1469,7 @@
         window.NF.refreshUser();
       } catch (err) {
         window.NF.toast(err.message, "err");
+        if (err && err.status === 403) window.NF.openPremiumModal();
         this.render();
       }
     },
