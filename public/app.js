@@ -577,14 +577,19 @@
     // Bo'lim (listening/reading/writing/speaking) yoki "full_mock" boshlanganini serverda qayd qiladi.
     // Bitta bo'lim 2 marta ishlatilgan bo'lsa -> Premium oynasi ochiladi.
     async startSection(module) {
+      if (this._starting) return false; // qo'sh bosish yoki sekin server: ikkinchi bosish sanalmaydi
+      this._starting = true;
+      const requestId = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
       try {
-        const res = await this.api("/api/sections/start", { method: "POST", body: JSON.stringify({ module }) });
+        const res = await this.api("/api/sections/start", { method: "POST", body: JSON.stringify({ module, requestId }) });
         if (res && res.user) this.user = res.user;
         return true;
       } catch (err) {
         this.toast(err.message, "err");
-        this.openPremiumModal();
+        if (err && (err.status === 403 || (err.data && err.data.limitReached))) this.openPremiumModal();
         return false;
+      } finally {
+        this._starting = false;
       }
     },
 
@@ -1129,10 +1134,14 @@
 
       const launchTest = async (testObj, partKey) => {
         if (!(await this.startSection(mod))) return;
-        if (mod === "speaking") window.SpeakingSim.start(testObj, partKey === "full" ? "all" : partKey, backToHub, null);
-        else if (mod === "listening") window.ListeningSim.start(testObj, partKey, false, backToHub, null);
-        else if (mod === "reading") window.ReadingSim.start(testObj, partKey, false, backToHub, null);
-        else if (mod === "writing") window.WritingSim.start(testObj, partKey, false, backToHub, null);
+        try {
+          if (mod === "speaking") window.SpeakingSim.start(testObj, partKey === "full" ? "all" : partKey, backToHub, null);
+          else if (mod === "listening") window.ListeningSim.start(testObj, partKey, false, backToHub, null);
+          else if (mod === "reading") window.ReadingSim.start(testObj, partKey, false, backToHub, null);
+          else if (mod === "writing") window.WritingSim.start(testObj, partKey, false, backToHub, null);
+        } catch (e) {
+          this.toast("Testni ochib bo'lmadi: " + (e && e.message ? e.message : e), "err");
+        }
       };
 
       document.getElementById("hub-quick-full").onclick = () => launchTest(meta.list[0], "full");
