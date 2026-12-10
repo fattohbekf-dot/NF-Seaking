@@ -596,7 +596,8 @@ class NFCEFRHandler(BaseHTTPRequestHandler):
 
         if path == "/api/sections/start":
             module = (body.get("module") or "").strip()
-            ok, info = db.start_section(user["id"], module)
+            req_id = str(body.get("requestId") or "")[:64]
+            ok, info = db.start_section(user["id"], module, req_id)
             if not ok:
                 self._send_json(403 if info.get("limitReached") else 400, info)
                 return

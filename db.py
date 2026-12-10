@@ -113,6 +113,7 @@ def init_db():
         module TEXT NOT NULL,
         uses INTEGER NOT NULL DEFAULT 0,
         active_until TEXT DEFAULT '',
+        last_req TEXT DEFAULT '',
         PRIMARY KEY (user_id, module)
     );
     """)
@@ -120,6 +121,9 @@ def init_db():
     cols = [r[1] for r in cur.execute("PRAGMA table_info(users)").fetchall()]
     if "premium_until" not in cols:
         cur.execute("ALTER TABLE users ADD COLUMN premium_until TEXT DEFAULT ''")
+    su_cols = [r[1] for r in cur.execute("PRAGMA table_info(section_uses)").fetchall()]
+    if "last_req" not in su_cols:
+        cur.execute("ALTER TABLE section_uses ADD COLUMN last_req TEXT DEFAULT ''")
     future = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=PREMIUM_DAYS)).isoformat()
     cur.execute(
         "UPDATE users SET premium_until = ? WHERE plan = 'premium' AND (premium_until IS NULL OR premium_until = '')",
@@ -320,7 +324,7 @@ def can_start_section(user_id: str) -> tuple[bool, dict]:
 can_start_full_mock = can_start_section
 
 
-def start_section(user_id: str, module: str) -> tuple[bool, dict]:
+def start_section(user_id: str, module: str, req_id: str = "") -> tuple[bool, dict]:
     """Bo'lim boshlanganini qayd qiladi (limitni tekshiradi). module: listening/reading/writing/speaking yoki full_mock."""
     if module == "full_mock":
         modules = list(SECTION_MODULES)
@@ -328,6 +332,16 @@ def start_section(user_id: str, module: str) -> tuple[bool, dict]:
         modules = [module]
     else:
         return False, {"error": "Noto'g'ri bo'lim"}
+    # Bir xil so'rov (qo'sh bosish / tarmoq qayta urinishi) ikki marta sanalmasin
+    if req_id:
+        conn = get_conn()
+        dup = conn.execute(
+            "SELECT 1 FROM section_uses WHERE user_id = ? AND module = ? AND last_req = ?",
+            (user_id, modules[0], req_id),
+        ).fetchone()
+        conn.close()
+        if dup:
+            return True, {"duplicate": True, "uses": get_section_uses(user_id)}
     ok, info = can_start_section(user_id)
     if not ok:
         return False, info
@@ -336,10 +350,10 @@ def start_section(user_id: str, module: str) -> tuple[bool, dict]:
     for m in modules:
         conn.execute(
             """
-            INSERT INTO section_uses (user_id, module, uses, active_until) VALUES (?, ?, 1, ?)
-            ON CONFLICT(user_id, module) DO UPDATE SET uses = uses + 1, active_until = excluded.active_until
+            INSERT INTO section_uses (user_id, module, uses, active_until, last_req) VALUES (?, ?, 1, ?, ?)
+            ON CONFLICT(user_id, module) DO UPDATE SET uses = uses + 1, active_until = excluded.active_until, last_req = excluded.last_req
             """,
-            (user_id, m, until),
+            (user_id, m, until, req_id),
         )
     conn.commit()
     conn.close()
