@@ -118,7 +118,7 @@
             question: txt,
             spokenPrompt: `${label.split("·")[0].trim()}, question ${idx + 1}. ${txt}`,
             image: p.image || "",
-            prepSec: Math.max(7, p.prepSec || 7),
+            prepSec: p.prepSec || 5,
             speakSec: p.speakSec || 30,
           });
         });
@@ -277,7 +277,7 @@
       await this.speakQuestion(cur.spokenPrompt || cur.question, speaker);
       if (!this.state || this._ttsAbort) return;
 
-      // Step 2: Short signal beep, then automatic prep countdown (7s / 60s)
+      // Step 2: Short signal beep, then automatic prep countdown (from data: 5s / 10s / 60s)
       playBeep(880, 0.16);
       st.phase = "prep";
       st.secLeft = cur.prepSec;
