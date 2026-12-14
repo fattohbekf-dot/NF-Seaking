@@ -21,7 +21,7 @@
       "part1_2": {
         "topic": "Friends & Outdoor Activities",
         "image": "/media/speaking/speaking_test_1_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "What do you see in these pictures?",
@@ -76,7 +76,7 @@
       "part1_2": {
         "topic": "Walking & Public Spaces",
         "image": "/media/speaking/speaking_test_2_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "What do you see in these pictures?",
@@ -131,7 +131,7 @@
       "part1_2": {
         "topic": "Solitude vs Teamwork",
         "image": "/media/speaking/speaking_test_3_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "What do you see in these pictures?",
@@ -186,7 +186,7 @@
       "part1_2": {
         "topic": "Goodbyes & Shopping Help",
         "image": "/media/speaking/speaking_test_4_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "What do you see in these pictures?",
@@ -241,7 +241,7 @@
       "part1_2": {
         "topic": "Office vs Remote Working",
         "image": "/media/speaking/speaking_test_10_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "What do you see in these two pictures?",
@@ -296,7 +296,7 @@
       "part1_2": {
         "topic": "Beach & Dining Out",
         "image": "/media/speaking/speaking_test_6_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "What do you see in these pictures?",
@@ -351,7 +351,7 @@
       "part1_2": {
         "topic": "Cruise vs Family Picnic",
         "image": "/media/speaking/speaking_test_7_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "What do you see in these pictures?",
@@ -406,7 +406,7 @@
       "part1_2": {
         "topic": "Sightseeing vs Science Class",
         "image": "/media/speaking/speaking_test_8_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "What do you see in these pictures?",
@@ -461,7 +461,7 @@
       "part1_2": {
         "topic": "Orchestra vs Folk Dance",
         "image": "/media/speaking/speaking_test_9_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "What do you see in these pictures?",
@@ -516,7 +516,7 @@
       "part1_2": {
         "topic": "Family Evening vs Working on Laptop",
         "image": "/media/speaking/speaking_test_10_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "What do you see in these pictures?",
@@ -571,7 +571,7 @@
       "part1_2": {
         "topic": "Outdoor Picnic vs Urban Cycling",
         "image": "/media/speaking/speaking_test_1_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "Compare the lifestyle activities shown in these two photos.",
@@ -626,7 +626,7 @@
       "part1_2": {
         "topic": "City Streets vs Museum Visit",
         "image": "/media/speaking/speaking_test_2_pair.png",
-        "prepSec": 5,
+        "prepSec": 10,
         "speakSec": 45,
         "questions": [
           "Describe and compare what is happening in both pictures.",
